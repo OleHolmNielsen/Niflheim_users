@@ -12,7 +12,7 @@ Niflheim overview
 Niflheim currently (as of March 2026) consists of the following hardware:
 
 * A total of **702 compute nodes**.
-* The nodes contain a total of 32152 CPU_cores_ and **110 Graphical Processing Units** (GPU_).
+* The nodes contain a total of 32152 CPU_cores_ and **107 Graphical Processing Units** (GPU_).
 * Aggregate theoretical peak CPU performance of more than **2380 TeraFLOPS** (TFLOPS_) or **2.3 PetaFLOPS** (PFLOPS_).
 * Total aggregate RAM memory is 313 TB_.
 
@@ -99,18 +99,6 @@ Lenovo GPU servers with 4xA100 SXM4
 
 .. _SD650-N_V2: https://lenovopress.lenovo.com/lp1613-thinksystem-sd650-n-v2-server
 .. _8358: https://www.intel.com/content/www/us/en/products/sku/212282/intel-xeon-platinum-8358-processor-48m-cache-2-60-ghz/specifications.html
-
-Dell AMD server with Instinct MI210 GPU
-----------------------------------------
-
-* **1 GPU node** Dell R7525_ with two AMD Instinct_ MI210_ GPUs with 64 GB_ HBM2e memory.
-  This node has two AMD EPYC 7313 16-Core Processor and 256 GB_ RAM memory.
-
-  Installed in **December 2023**.
-
-.. _R7525: https://www.dell.com/en-us/shop/cty/pdp/spd/poweredge-r7525/pe_r7525_tm_vi_vp_sb
-.. _Instinct: https://www.amd.com/en/products/accelerators/instinct.html
-.. _MI210: https://www.amd.com/en/products/accelerators/instinct/mi200/mi210.html
 
 Dell Ice Lake servers
 ---------------------
