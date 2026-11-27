@@ -100,14 +100,12 @@ All login nodes run RockyLinux_ 9, have 2 threads (Hyperthreading_) per CPU core
 * On ``fjorm``: Please build all applications for ``epyc96el9`` with the latest ``foss`` toolchain (see `Software environment modules`_ below)!
   Note that the ``epyc96el9`` compute nodes have 96 CPU cores, whereas ``fjorm`` has only 16.
 
-.. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 .. _AVX512: https://en.wikipedia.org/wiki/AVX-512
 .. _MKL: https://en.wikipedia.org/wiki/Math_Kernel_Library
 .. _AVX: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions
 .. _AVX2: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#Advanced_Vector_Extensions_2
 .. _SSH: https://en.wikipedia.org/wiki/Secure_Shell
 .. _Sapphire_Rapids: https://en.wikipedia.org/wiki/Sapphire_Rapids
-.. _Ice_Lake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
 .. _EPYC: https://en.wikipedia.org/wiki/Epyc
 .. _Genoa: https://en.wikichip.org/wiki/amd/cores/genoa
 
@@ -449,7 +447,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
 * The **local node scratch disk space** is **shared** between all Slurm_ jobs currently running on the node, see :ref:`compute_node_tmp`.
 
 .. _HT: https://en.wikipedia.org/wiki/Hyper-threading
-.. _RTX3090: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
 
 Compute nodes and jobs
 ----------------------

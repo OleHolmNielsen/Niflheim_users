@@ -18,20 +18,20 @@ Niflheim currently (as of November 2026) consists of the following hardware:
 
 .. _CPU_cores: https://en.wikipedia.org/wiki/Multi-core_processor
 .. _GPU: https://en.wikipedia.org/wiki/Graphics_processing_unit
-.. _GFLOPS: http://en.wikipedia.org/wiki/FLOPS
-.. _TFLOPS: http://en.wikipedia.org/wiki/FLOPS
-.. _PFLOPS: http://en.wikipedia.org/wiki/FLOPS
+.. _GFLOPS: https://en.wikipedia.org/wiki/FLOPS
+.. _TFLOPS: https://en.wikipedia.org/wiki/FLOPS
+.. _PFLOPS: https://en.wikipedia.org/wiki/FLOPS
 
 CPU and GPU architectures
-===========================
+=========================
 
 Niflheim comprises several generations of hardware as described below.
 
 Lenovo AMD EPYC 9474F servers
-------------------------------
+-----------------------------
 
 * **84 96-core nodes** Lenovo SD665_V3_ with two AMD EPYC Zen4_ 9474F_ 48-core CPUs (a total of 8064 cores) running at 3.60 GHz Base frequency (up to 4.10 GHz in Boost Clock) and including AVX-512_ vector instructions.
-  The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chasisses.
+  The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chassis.
 
   Peak speed: 6500 GFLOPS_/node, 546 TFLOPS_ in total for all nodes.
 
@@ -39,18 +39,19 @@ Lenovo AMD EPYC 9474F servers
 
   Each server has a 1.9 TB_ local NVMe hard disk.
 
-  The network interconnect is **100 Gbit/s** water-cooled
-  `ThinkSystem NVIDIA ConnectX-7 NDR200 InfiniBand QSFP112 Adapters <https://lenovopress.lenovo.com/lp1693-thinksystem-nvidia-connectx-7-ndr200-infiniband-qsfp112-adapters>`_.
+  The network interconnect is **100 Gbit/s** per node using water-cooled
+  `ThinkSystem NVIDIA ConnectX-7 NDR200 InfiniBand QSFP112 Adapters <https://lenovopress.lenovo.com/lp1693-thinksystem-nvidia-connectx-7-ndr200-infiniband-qsfp112-adapters>`_,
+  where each adapter is shared by two nodes (Lenovo *SharedIO*).
 
   Installed in **February 2024, March and December 2025**.
 
 .. _SD665_V3: https://lenovopress.lenovo.com/lp1612-lenovo-thinksystem-sd665-v3-server
 .. _DW612S: https://pubs.lenovo.com/dw612s_neptune_enclosure/
 
-Lenovo GPU servers with 4xH200 SXM4
----------------------------------------
+Lenovo GPU servers with 4xH200 SXM5
+-----------------------------------
 
-* **3 GPU nodes** Lenovo SD650-N_V3_ 1U servers that feature the Intel Xeon family of processors and 4 times NVIDIA HGX H200_ *H200-SXM4-141GB* GPUs and an NVLink_ interconnect. 
+* **3 GPU nodes** Lenovo SD650-N_V3_ 1U servers that feature the Intel Xeon family of processors and 4 times NVIDIA HGX H200_ *H200-SXM5-141GB* GPUs and an NVLink_ interconnect. 
 
   The processors are Intel Xeon Gold 6442Y 96 CPU cores (2*24 cores with Hyperthreading_) running at 2.60 GHz Base frequency.
   
@@ -58,17 +59,17 @@ Lenovo GPU servers with 4xH200 SXM4
 
   CPU peak speed: 3994 GFLOPS_/node.
 
-  The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chasisses.
+  The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chassis.
 
   Installed in **July 2025** and **October 2026**.
 
 .. _SD650-N_V3: https://lenovopress.lenovo.com/lp1613-thinksystem-sd650-n-v3-server
 
 Lenovo Intel servers with 4 TB RAM memory
---------------------------------------------
+-----------------------------------------
 
 * **4 32-core nodes** Lenovo SR850_V3_ 2U servers.
-  The four processors are Intel(R) Xeon(R) Gold 6434H_ running at 3.70 GHz Base frequency (up to 4.10 GHz in Turbo_mode_) and including AVX-512_ vector instructions..
+  The four processors are Intel(R) Xeon(R) Gold 6434H_ running at 3.70 GHz Base frequency (up to 4.10 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
 
   The RAM memory is 4096 GB_ (128 GB_/core) 4800 MHz DDR5 dual-rank memory, 16 TB_ in total for all nodes.
 
@@ -83,9 +84,9 @@ Lenovo Intel servers with 4 TB RAM memory
 .. _6434H: https://www.intel.com/content/www/us/en/products/sku/232387/intel-xeon-gold-6434h-processor-22-5m-cache-3-70-ghz/specifications.html
 
 Lenovo GPU servers with 4xA100 SXM4
----------------------------------------
+-----------------------------------
 
-* **4 GPU nodes** Lenovo SD650-N_V2_ 1U servers that feature the Intel Xeon family of processors and 4 times NVIDIA A100_ *A100-SXM4-40GB* GPUs and an NVLink_ interconnect. 
+* **4 GPU nodes** Lenovo SD650-N_V2_ 1U servers that feature the Intel Xeon family of processors and 4 times NVIDIA A100_ *A100-SXM4-80GB* GPUs and an NVLink_ interconnect. 
 
   The processors are Intel Xeon Platinum 8358_ 2 times 32-core CPUs running at 2.60 GHz Base frequency (up to 3.40 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
   
@@ -93,7 +94,7 @@ Lenovo GPU servers with 4xA100 SXM4
 
   CPU peak speed: 5325 GFLOPS_/node, 21 TFLOPS_ in total for all nodes.
 
-  The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chasisses.
+  The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chassis.
 
   Installed in **February 2024**.
 
@@ -103,7 +104,7 @@ Lenovo GPU servers with 4xA100 SXM4
 Dell Ice Lake servers
 ---------------------
 
-* **96 56-core nodes** Dell R650_ with two Intel IceLake_ Xeon_Gold_6348_ 28-core CPUs (a total of 5376 cores) running at 2.60 GHz Base frequency (up to 3.50 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
+* **96 56-core nodes** Dell R650_ with two Intel Ice_Lake_ Xeon_Gold_6348_ 28-core CPUs (a total of 5376 cores) running at 2.60 GHz Base frequency (up to 3.50 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
 
   Peak speed: 4659 GFLOPS_/node, 447 TFLOPS_ in total for all nodes.
 
@@ -123,16 +124,15 @@ SuperMicro servers
 
   Peak speed: 2688 GFLOPS_/node, 21 TFLOPS_ in total for all nodes.
 
-  The RAM memory is 198 GB_ (4 nodes) and 768 GB_ (4 nodes), 3.81 TB_ in total for all nodes.
+  The RAM memory is 192 GB_ in nodes ``s[001-004]`` and 768 GB_ in nodes ``s[005-008]``, 3.84 TB_ in total for all nodes.
 
-  These servers are equipped with Nvidia GPUs.
+  These servers are equipped with NVIDIA RTX3090_ GPUs (24 GB_): 10 GPUs per node, except node ``s001`` with 9 GPUs.
 
   Each server has a 960 GB_ local NVMe hard disk and a 1 Gbit Ethernet.
 
   Installed in **December 2020 and July 2021**.
 
 .. _SYS-4029GP-TRT2: https://www.supermicro.com/en/products/system/4U/4029/SYS-4029GP-TRT2.cfm
-.. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 
 Dell Cascade Lake Refresh servers
 ---------------------------------
@@ -170,7 +170,7 @@ Dell Skylake servers
 Huawei Broadwell servers
 ------------------------
 
-* **186 24-core nodes** `Huawei XH620 v3 <http://e.huawei.com/en/products/cloud-computing-dc/servers/x-series/xh620-v3>`_
+* **186 24-core nodes** `Huawei XH620 v3 <https://e.huawei.com/en/products/cloud-computing-dc/servers/x-series/xh620-v3>`_
   with two Intel Broadwell_ Xeon_E5-2650_v4_ 12-core CPUs (a total of 4464 cores) running at 2.20 GHz (up to 2.90 GHz in Turbo_mode_).
 
   Peak speed: 845 GFLOPS_/node, 157 TFLOPS_ in total for all nodes.
@@ -188,18 +188,12 @@ Huawei Broadwell servers
 
 .. _OmniPath: https://www.cornelisnetworks.com/products/
 .. _Cornelis_Networks: https://www.cornelisnetworks.com/
-.. _Infiniband: http://en.wikipedia.org/wiki/InfiniBand
-.. _IceLake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
 .. _AVX-512: https://en.wikipedia.org/wiki/AVX-512
 .. _Xeon_Gold_6348: https://www.intel.com/content/www/us/en/products/sku/212456/intel-xeon-gold-6348-processor-42m-cache-2-60-ghz/specifications.html
 .. _Xeon_Gold_5218R: https://ark.intel.com/content/www/us/en/ark/products/199342/intel-xeon-gold-5218r-processor-27-5m-cache-2-10-ghz.html
 .. _Xeon_Gold_6242R: https://ark.intel.com/content/www/us/en/ark/products/199352/intel-xeon-gold-6242r-processor-35-75m-cache-3-10-ghz.html
 .. _Xeon_Gold_6148: https://ark.intel.com/content/www/us/en/ark/products/120489/intel-xeon-gold-6148-processor-27-5m-cache-2-40-ghz.html
 .. _Xeon_E5-2650_v4: https://ark.intel.com/content/www/us/en/ark/products/91767/intel-xeon-processor-e5-2650-v4-30m-cache-2-20-ghz.html
-.. _Xeon_E5-2650_v2: https://ark.intel.com/content/www/us/en/ark/products/75269/intel-xeon-processor-e5-2650-v2-20m-cache-2-60-ghz.html
-.. _Xeon_E5-2670: https://ark.intel.com/content/www/us/en/ark/products/64595/intel-xeon-processor-e5-2670-20m-cache-2-60-ghz-8-00-gt-s-intel-qpi.html
-.. _Xeon_X5550: https://ark.intel.com/content/www/us/en/ark/products/37106/intel-xeon-processor-x5550-8m-cache-2-66-ghz-6-40-gt-s-intel-qpi.html
-.. _Xeon_X5570: https://ark.intel.com/content/www/us/en/ark/products/37111/intel-xeon-processor-x5570-8m-cache-2-93-ghz-6-40-gt-s-intel-qpi.html
 .. _C6420: https://www.dell.com/en-us/work/shop/povw/poweredge-c6420
 .. _R640: https://www.dell.com/en-us/work/shop/povw/poweredge-r640
 .. _R650: https://www.dell.com/en-us/work/shop/povw/poweredge-r650
