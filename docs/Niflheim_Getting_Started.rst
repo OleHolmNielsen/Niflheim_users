@@ -11,7 +11,7 @@ Overview of the Niflheim cluster
 ====================================
 
 * Compute nodes are described in the :ref:`Hardware` page.
-* RockyLinux_ 9 operating system (Linux_ OS). Older RockyLinux_ 8 nodes are being upgraded to 9.
+* RockyLinux_ 9 operating system (Linux_ OS). 
 * Slurm_ batch queueing system.
 * `Software Modules`_ using Lmod_ and `EasyBuild modules`_.
 * Usage accounting_reports_ (access restricted to the DTU network).
@@ -43,43 +43,24 @@ see :ref:`binary_compiled_code`.
 Niflheim's login nodes 
 --------------------------
 
-* ``slid.fysik.dtu.dk``:
+* ``sylg.fysik.dtu.dk`` ``slid2.fysik.dtu.dk`` and ``slid.fysik.dtu.dk``:
  
   * Login node for :ref:`compute_node_partitions` ``xeon24el9`` (RockyLinux_ 9 OS).
   * 24 CPU cores (Intel Xeon CPU E5-2650 v4 @ 2.20GHz Broadwell_), 256 GB of RAM memory.
   * Refer to this as CPU_ARCH= **broadwell_el9**.
 
-* ``sylg.fysik.dtu.dk`` and ``slid2.fysik.dtu.dk``:
- 
-  * Login node for :ref:`compute_node_partitions` ``xeon24el8`` (RockyLinux_ 8 OS).
-  * 24 CPU cores (Intel Xeon CPU E5-2650 v4 @ 2.20GHz Broadwell_), 256 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **broadwell_el8**.
-
-* ``vid.fysik.dtu.dk`` and ``thul.fysik.dtu.dk``:
+* ``svol.fysik.dtu.dk``, ``vid.fysik.dtu.dk`` and ``thul.fysik.dtu.dk``:
 
   * Login node for :ref:`compute_node_partitions` ``xeon40el9`` as well as ``sm3090el9`` (RockyLinux_ 9 OS).
   * Intel Xeon Scalable Gold Skylake_ CPUs with AVX512_ vector instructions, 384 GB of RAM memory.
   * Refer to this as CPU_ARCH= **skylake_el9**.
 
-* ``svol.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon40el8`` as well as ``sm3090el8`` (RockyLinux_ 8 OS).
-  * Intel Xeon Scalable Gold Skylake_ CPUs with AVX512_ vector instructions, 768 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **skylake_el8**.
-
-* ``hrid.fysik.dtu.dk``:
+* ``surt.fysik.dtu.dk`` and ``hrid.fysik.dtu.dk``:
 
   * Login node for :ref:`compute_node_partitions` ``xeon56el9`` and ``a100el9`` (RockyLinux_ 9 OS).
   * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
   * 24 CPU cores (Intel Xeon Gold 6348 CPU @ 2.60GHz Ice_Lake_ with AVX512_ vector instructions), 128 GB of RAM memory.
   * Refer to this as CPU_ARCH= **icelake_el9**.
-
-* ``surt.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon56`` and ``a100`` (RockyLinux_ 8 OS).
-  * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
-  * 56 CPU cores (Intel Xeon Gold 6348 CPU @ 2.60GHz Ice_Lake_ with AVX512_ vector instructions), 512 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **icelake**.
 
 * ``sara.fysik.dtu.dk``:
 
@@ -336,7 +317,9 @@ Niflheim contains a number of node partitions with different types of CPU archit
   * - | xeon24el9
       | xeon24el9_test
       | xeon24el9_week
-    - slid
+    - | slid
+      | slid2
+      | sylg
     - EL9
     - Broadwell_
     - 24
@@ -349,16 +332,9 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - 24
     - 512 GB
     - 140 GB
-  * - xeon24el8
-    - | sylg, 
-      | slid2
-    - EL8
-    - Broadwell_
-    - 24
-    - 254 GB
-    - 140 GB
   * - xeon40el9
     - | vid
+      | svol
       | thul
     - EL9
     - | Skylake_, 
@@ -374,36 +350,14 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - 40
     - 760 GB
     - 140 GB
-  * - xeon40el8
-    - svol
-    - EL8
-    - | Skylake_, 
-      | Cascade_Lake_
-    - 40
-    - 380 GB
-    - 140 GB
   * - xeon56el9
-    - hrid
+    - | surt
+      | hrid
     - EL9
     - Ice_Lake_
     - 56
     - 512 GB
     - 293 GB
-  * - xeon56
-    - surt
-    - EL8
-    - Ice_Lake_
-    - 56
-    - 512 GB
-    - 293 GB
-  * - | xeon32_4096
-      | xeon32_week
-    - (none)
-    - EL8
-    - Sapphire_Rapids_
-    - 32 
-    - 4096 GB
-    - 14 TB
   * - | xeon32el9
       | xeon32el9_week
     - sara
@@ -415,14 +369,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
   * - epyc96el9
     - fjorm
     - EL9
-    - | EPYC_ Zen4_ 
-      | 9474F_
-    - 96
-    - 768 GB
-    - 1.7 TB
-  * - epyc96
-    - (none)
-    - EL8
     - | EPYC_ Zen4_ 
       | 9474F_
     - 96
@@ -441,32 +387,11 @@ Niflheim contains a number of node partitions with different types of CPU archit
       | (40+ HT_)
     - 768 GB
     - 800 GB
-  * - | sm3090el8
-    - (none)
-    - EL8
-    - | Cascade_Lake_ +
-      | RTX3090_ GPUs 
-      | (24 GB)
-    - | 80
-      | (40+ HT_)
-    - 192 GB
-    - 800 GB
   * - | a100el9
       | a100el9_week
-    - hrid
+    - | surt
+      | hrid
     - EL9
-    - | Ice_Lake_ +
-      | 4* A100_ GPUs 
-      | (80 GB)
-      | with NVLink_
-    - | 128 
-      | (64+ HT_) 
-    - 512 GB
-    - 1.7 TB
-  * - | a100
-      | a100_week
-    - surt
-    - EL8
     - | Ice_Lake_ +
       | 4* A100_ GPUs 
       | (80 GB)
@@ -489,7 +414,7 @@ Niflheim contains a number of node partitions with different types of CPU archit
 
 **Please notice** the following points:
 
-* All Login_nodes_ and compute nodes are running the RockyLinux_ 8 OS.
+* All Login_nodes_ and compute nodes are running the RockyLinux_ 9 (**EL9**) OS.
 
 * The default **maximum time limit** for jobs is **50 hours** in all partitions.
   Some partitions will accept jobs up to **1 week** (168 hours), please use the ``showpartitions`` command to view all available partitions.
@@ -804,12 +729,10 @@ Usage of GPU compute nodes
 --------------------------
 
 Please do not use the GPU partitions unless your group has been authorized to use GPUs.
-The appropriate Login_nodes_ (RockyLinux_ 8 or 9) for GPU partitions are:
+The appropriate Login_nodes_ (EL9 RockyLinux_ 9) for GPU partitions are:
 
-* Partition ``sm3090el8``: (none)
 * Partition ``sm3090el9``: **vid** (EL9 Skylake_ CPU)
-* Partition ``a100``: **surt** (EL8 Ice_Lake_ CPU)
-* Partition ``a100el9``: **hrid** (EL9 Ice_Lake_ CPU)
+* Partition ``a100el9``: **surt** and **hrid** (EL9 Ice_Lake_ CPU)
 * Partition ``h200el9``: **sara** (EL9 Sapphire_Rapids_ CPU)
 
 **Notice:** The partition ``sm3090_devel`` with only 1 node is dedicated to software development and brief testing of GPU jobs.
