@@ -344,6 +344,7 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - 140 GB
   * - xeon40el9_768
     - | vid, 
+      | svol
       | thul
     - EL9
     - Skylake_
@@ -378,6 +379,7 @@ Niflheim contains a number of node partitions with different types of CPU archit
       | sm3090el9_devel
       | sm3090el9_768
     - | vid
+      | svol
       | thul
     - EL9
     - | Cascade_Lake_ +
