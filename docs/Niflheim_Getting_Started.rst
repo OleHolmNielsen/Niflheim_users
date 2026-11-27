@@ -56,43 +56,57 @@ All login nodes run RockyLinux_ 9, have 2 threads (Hyperthreading_) per CPU core
       | slid2
       | slid
     - xeon24el9
-    - 24 cores / 48 threads (2 sockets), Intel Xeon E5-2650 v4 @ 2.20GHz (Broadwell_)
+    - | Intel Xeon E5-2650 v4 @ 2.20GHz
+      | 24 cores / 48 threads (2 sockets)
+      | Broadwell_
     - 256 GB
     - broadwell_el9
   * - | svol
       | thul
     - | xeon40el9
       | sm3090el9
-    - 40 cores / 80 threads (2 sockets), Intel Xeon Gold 6148 (Skylake_, AVX512_)
+    - | Intel Xeon Gold 6148
+      | 40 cores / 80 threads (2 sockets)
+      | Skylake_, AVX512_
     - 384 GB
     - skylake_el9
   * - vid
     - | xeon40el9
       | sm3090el9
-    - 40 cores / 80 threads (2 sockets), Intel Xeon Gold 6138 (Skylake_, AVX512_)
+    - | Intel Xeon Gold 6138
+      | 40 cores / 80 threads (2 sockets)
+      | Skylake_, AVX512_
     - 384 GB
     - skylake_el9
   * - surt
     - | xeon56el9
       | a100el9
-    - 56 cores / 112 threads (2 sockets), Intel Xeon Gold 6348 @ 2.60GHz (Ice_Lake_, AVX512_)
+    - | Intel Xeon Gold 6348 @ 2.60GHz
+      | 56 cores / 112 threads (2 sockets)
+      | Ice_Lake_, AVX512_
     - 512 GB
     - icelake_el9
   * - hrid
     - | xeon56el9
       | a100el9
-    - 12 cores / 24 threads (1 socket), Intel Xeon Silver 4310 @ 2.10GHz (Ice_Lake_, AVX512_)
+    - | Intel Xeon Silver 4310 @ 2.10GHz
+      | 12 cores / 24 threads (1 socket)
+      | Ice_Lake_, AVX512_
     - 128 GB
     - icelake_el9
   * - sara
     - | xeon32el9
       | h200el9
-    - 32 cores / 64 threads (1 socket), Intel Xeon Gold 6430 @ 2.10GHz (Sapphire_Rapids_, AVX512_)
+    - | Intel Xeon Gold 6430 @ 2.10GHz
+      | 32 cores / 64 threads (1 socket)
+      | Sapphire_Rapids_, AVX512_
     - 512 GB
     - sapphirerapids_el9
   * - fjorm
     - epyc96el9
-    - 16 cores / 32 threads (1 socket), AMD EPYC_ 9124 (Genoa_, Zen4_)
+    - | AMD EPYC_ 9124
+      | 16 cores / 32 threads (1 socket)
+      | Genoa_, Zen4_
     - 384 GB
     - epyc9004_el9
 
