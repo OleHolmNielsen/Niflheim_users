@@ -1,15 +1,15 @@
 .. _Acceptable_Use_Policy:
 
-=====================================================================
+==================================================================
 Acceptable Use Policy for the Niflheim Linux supercomputer cluster
-=====================================================================
+==================================================================
 
 .. Contents::
 
 Version of 30 January 2026
 
 INTRODUCTION
-==============
+============
 
 1.1 A user of Niflheim (in the following referred to as *Facility Use Party*) has rights and obligations in connection with the use of the Niflheim supercomputer, located at the Center for Atomic-scale Materials Design (CAMD) at DTU, Department of Physics, for HPC computer simulations.
 
@@ -20,12 +20,12 @@ INTRODUCTION
 1.4 DTU reserves the right to monitor the usage of and access to Niflheim.
 
 GENERAL FACILITY USE PARTY RESPONSIBILITIES
-================================================
+===========================================
 
 2.1 The *Facility Use Party* is accountable for their own actions when using Niflheim.
 
 PROHIBITED USE
-=====================
+==============
 
 3.1 The *Facility Use Party* agrees not to use Niflheim:
 

@@ -7,10 +7,10 @@ Jupyter Notebook on Niflheim
 .. Contents::
    :local:
 
-Jupyter_Notebook_ documents are produced by the *Jupyter Notebook App*, which contain both computer code (e.g. Python_) and rich text elements (paragraph, equations, figures, links, etc…). 
+`Jupyter Notebook`_ documents are produced by the *Jupyter Notebook App*, which contain both computer code (e.g. Python_) and rich text elements (paragraph, equations, figures, links, etc…). 
 Notebook documents are both human-readable documents containing the analysis description and the results (figures, tables, etc..) as well as executable documents which can be run to perform data analysis.
 
-On Niflheim we have installed Jupyter_Notebook_ software modules which you can load and use::
+On Niflheim we have installed `Jupyter Notebook`_ software modules which you can load and use::
 
   $ module avail JupyterNotebook
   -------------------------- /home/modules/modules/all ---------------------------
@@ -35,7 +35,7 @@ the server when you stop using it.  It is done by pressing Control-C *twice* in 
 server is running.
   
 .. _Python: https://en.wikipedia.org/wiki/Python_(programming_language)
-.. _Jupyter_Notebook: https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html
+.. _Jupyter Notebook: https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html
 
 Restrictions on the use of Jupyter Notebook
 -------------------------------------------
@@ -46,8 +46,8 @@ Restrictions on the use of Jupyter Notebook
 
 * The ``jupyter`` command starts a special web-server on the :ref:`login nodes <Login_nodes>` serving a network port number 8888 (plus/minus a small number).
 
-Using Jupyter_Notebook_ documents on Niflheim from DTU Physics
---------------------------------------------------------------
+Using Jupyter Notebook documents on Niflheim from DTU Physics
+-------------------------------------------------------------
 
 1. Use SSH_ to login to one of the Niflheim :ref:`login nodes <Login_nodes>`, preferably ``svol.fysik.dtu.dk``.
 
@@ -57,22 +57,22 @@ Using Jupyter_Notebook_ documents on Niflheim from DTU Physics
 
    Users of venv_ should **not** load this module!
 
-3. Go to the relevant folder for your notebooks, and start Jupyter_Notebook_ with the command::
+3. Go to the relevant folder for your notebooks, and start `Jupyter Notebook`_ with the command::
 
       jupyter notebook --no-browser --ip=$HOSTNAME
 
-   Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
+   `Jupyter Notebook`_ will respond with around ten lines of text, at the bottom is a URL.  
    Paste that URL into a browser on your local machine.
 
 4. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
 
-Using Jupyter_Notebook_ documents from home or elsewhere on a Linux or macOS_ PC
---------------------------------------------------------------------------------
+Using Jupyter Notebook documents from home or elsewhere on a Linux or macOS PC
+------------------------------------------------------------------------------
 
 Use these instructions when you are located outside DTU Physics, and your laptop/desktop
 is running Linux_ or macOS_.
 
-1. Connect to the DTU_VPN_ network (information about DTU_VPN_ is on *DTU Inside*).
+1. Connect to the `DTU VPN`_ network (information about `DTU VPN`_ is on *DTU Inside*).
    
 2. Use SSH_ to connect to one of the Niflheim :ref:`login nodes <Login_nodes>`, preferably ``svol.fysik.dtu.dk``.
 
@@ -82,11 +82,11 @@ is running Linux_ or macOS_.
 
    Users of venv_ should **not** load this module!
 
-4. Go to the relevant folder for your notebooks, and start Jupyter_Notebook_ with the command::
+4. Go to the relevant folder for your notebooks, and start `Jupyter Notebook`_ with the command::
 
       jupyter notebook --no-browser
 
-   Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
+   `Jupyter Notebook`_ will respond with around ten lines of text, at the bottom is a URL.  
    It will contain the text ``localhost:NNNN`` where NNNN is a port number, typically 8888 or close.  You need that number in the next step.
 
 5. From your desktop/laptop, log in to niflheim again in a new window, using this command to set up an SSH tunnel::
@@ -105,13 +105,13 @@ is running Linux_ or macOS_.
 
 7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
 
-Using Jupyter_Notebook_ documents on Niflheim from home or elsewhere on a Windows PC
-------------------------------------------------------------------------------------
+Using Jupyter Notebook documents on Niflheim from home or elsewhere on a Windows PC
+-----------------------------------------------------------------------------------
 
 Use these instructions when you are located outside DTU Physics,
 and your laptop/desktop is running Microsoft Windows.
 
-1. Connect to the DTU_VPN_ network (information about DTU_VPN_ is on *DTU Inside*).
+1. Connect to the `DTU VPN`_ network (information about `DTU VPN`_ is on *DTU Inside*).
 
 2. Log in to one of the Niflheim :ref:`login nodes <Login_nodes>`, preferably ``slid.fysik.dtu.dk``.
    Use MobaXterm_ to log in directly to e.g. ``slid.fysik.dtu.dk``, but when you create the login session (the Session tab), select Network Settings, then Jump Host.
@@ -123,12 +123,12 @@ and your laptop/desktop is running Microsoft Windows.
 
    Users of venv_ should **not** load this module!
 
-4. Go to the relevant folder for your notebooks, and start Jupyter_Notebook_ with the command::
+4. Go to the relevant folder for your notebooks, and start `Jupyter Notebook`_ with the command::
 
       jupyter notebook --no-browser --ip=$HOSTNAME
 
    Note the extra ``--ip`` option needed when connecting with MobaXterm_. 
-   Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
+   `Jupyter Notebook`_ will respond with around ten lines of text, at the bottom is a URL.  
    It will contain the text ``localhost:NNNN`` or ``127.0.0.1:NNNN`` where NNNN is a port number, typically 8888 or close.  You need that number in the next step.
 
 5. Use MobaXterm_ to set up an SSH tunnel (the Tunneling tab).
@@ -155,7 +155,7 @@ so you do not tie up valuable resources (mainly RAM and port numbers).
 You shut down *Jupyter* by either:
 
 a. Pressing **Control-C twice** in the terminal running the ``jupyter`` command, *or*
-b. Clicking on the **Quit button** on the Jupyter_Notebook_ overview page.
+b. Clicking on the **Quit button** on the `Jupyter Notebook`_ overview page.
 
-This is **not** the same as the ``Logout`` buttons on each notebook, which will disconnect your browser from the Jupyter_Notebook_ server,
-but actually leave Jupyter_Notebook_ running on the :ref:`login nodes <Login_nodes>`.
+This is **not** the same as the ``Logout`` buttons on each notebook, which will disconnect your browser from the `Jupyter Notebook`_ server,
+but actually leave `Jupyter Notebook`_ running on the :ref:`login nodes <Login_nodes>`.
