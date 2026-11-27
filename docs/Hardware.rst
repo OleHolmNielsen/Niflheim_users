@@ -9,12 +9,12 @@ Hardware information
 Niflheim overview
 =================
 
-Niflheim currently (as of March 2026) consists of the following hardware:
+Niflheim currently (as of November 2026) consists of the following hardware:
 
 * A total of **702 compute nodes**.
 * The nodes contain a total of 32152 CPU_cores_ and **107 Graphical Processing Units** (GPU_).
-* Aggregate theoretical peak CPU performance of more than **2380 TeraFLOPS** (TFLOPS_) or **2.3 PetaFLOPS** (PFLOPS_).
-* Total aggregate RAM memory is 313 TB_.
+* Aggregate theoretical peak CPU performance of more than **2300 TeraFLOPS** (TFLOPS_) or **2.3 PetaFLOPS** (PFLOPS_).
+* Total aggregate RAM memory is 315 TB_.
 
 .. _CPU_cores: https://en.wikipedia.org/wiki/Multi-core_processor
 .. _GPU: https://en.wikipedia.org/wiki/Graphics_processing_unit
@@ -30,12 +30,12 @@ Niflheim comprises several generations of hardware as described below.
 Lenovo AMD EPYC 9474F servers
 ------------------------------
 
-* **80 96-core nodes** Lenovo SD665_V3_ with two AMD EPYC Zen4_ 9474F_ 48-core CPUs (a total of 6528 cores) running at 3.60 GHz Base frequency (up to 4.10 GHz in Boost Clock) and including AVX-512_ vector instructions.
+* **84 96-core nodes** Lenovo SD665_V3_ with two AMD EPYC Zen4_ 9474F_ 48-core CPUs (a total of 8064 cores) running at 3.60 GHz Base frequency (up to 4.10 GHz in Boost Clock) and including AVX-512_ vector instructions.
   The Direct Water Cooled servers are mounted in Lenovo *Neptune* DW612S_ chasisses.
 
-  Peak speed: 6500 GFLOPS_/node, 520 TFLOPS_ in total for all nodes.
+  Peak speed: 6500 GFLOPS_/node, 546 TFLOPS_ in total for all nodes.
 
-  The RAM memory is 768 GB_ (8.0 GB_/core) 4800 MHz DDR5 dual-rank memory, 52.2 TB_ in total for all nodes.
+  The RAM memory is 768 GB_ (8.0 GB_/core) 4800 MHz DDR5 dual-rank memory, 64.5 TB_ in total for all nodes.
 
   Each server has a 1.9 TB_ local NVMe hard disk.
 
@@ -137,11 +137,11 @@ SuperMicro servers
 Dell Cascade Lake Refresh servers
 ---------------------------------
 
-* **128 40-core nodes** Dell R640_ with two Intel Cascade_Lake_ Xeon_Gold_6242R_ 20-core CPUs (a total of 5120 cores) running at 3.10 GHz Base frequency (up to 4.10 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
+* **126 40-core nodes** Dell R640_ with two Intel Cascade_Lake_ Xeon_Gold_6242R_ 20-core CPUs (a total of 5040 cores) running at 3.10 GHz Base frequency (up to 4.10 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
 
-  Peak speed: 3968 GFLOPS_/node, 508 TFLOPS_ in total for all nodes.
+  Peak speed: 3968 GFLOPS_/node, 500 TFLOPS_ in total for all nodes.
 
-  The RAM memory is 384 GB_ (9.6 GB_/core) 2933 MHz DDR4 dual-rank memory, 49.1 TB_ in total for all nodes.
+  The RAM memory is 384 GB_ (9.6 GB_/core) 2933 MHz DDR4 dual-rank memory, 48.4 TB_ in total for all nodes.
 
   Each server has a 240 GB_ local SSD hard disk.
 
@@ -152,13 +152,13 @@ Dell Cascade Lake Refresh servers
 Dell Skylake servers
 --------------------
 
-* **208 40-core nodes** Dell C6420_ and R640_ with two Intel Skylake_ Xeon_Gold_6148_ 20-core CPUs (a total of 8320 cores) running at 2.40 GHz Base frequency (up to 3.70 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
+* **191 40-core nodes** Dell C6420_ and R640_ with two Intel Skylake_ Xeon_Gold_6148_ 20-core CPUs (a total of 7640 cores) running at 2.40 GHz Base frequency (up to 3.70 GHz in Turbo_mode_) and including AVX-512_ vector instructions.
 
-  Peak speed: 3072 GFLOPS_/node, 639 TFLOPS_ in total for all nodes.
+  Peak speed: 3072 GFLOPS_/node, 587 TFLOPS_ in total for all nodes.
 
   The RAM memory type is 2666 MHz DDR4 dual-rank memory:
 
-  * 196 C6420_ nodes have 384 GB_ of memory (9.6 GB_/core), 75.3 TB_ in total for all nodes.
+  * 179 C6420_ nodes have 384 GB_ of memory (9.6 GB_/core), 68.7 TB_ in total for all nodes.
   * 12 R640_ nodes have 768 GB_ of memory (19.2 GB_/core), 9.2 TB_ in total for all nodes.
 
   Each server has a 240 GB_ local SSD hard disk.
@@ -170,15 +170,15 @@ Dell Skylake servers
 Huawei Broadwell servers
 ------------------------
 
-* **192 24-core nodes** `Huawei XH620 v3 <http://e.huawei.com/en/products/cloud-computing-dc/servers/x-series/xh620-v3>`_
-  with two Intel Broadwell_ Xeon_E5-2650_v4_ 12-core CPUs (a total of 4608 cores) running at 2.20 GHz (up to 2.90 GHz in Turbo_mode_).
+* **186 24-core nodes** `Huawei XH620 v3 <http://e.huawei.com/en/products/cloud-computing-dc/servers/x-series/xh620-v3>`_
+  with two Intel Broadwell_ Xeon_E5-2650_v4_ 12-core CPUs (a total of 4464 cores) running at 2.20 GHz (up to 2.90 GHz in Turbo_mode_).
 
-  Peak speed: 845 GFLOPS_/node, 162 TFLOPS_ in total for all nodes.
+  Peak speed: 845 GFLOPS_/node, 157 TFLOPS_ in total for all nodes.
 
   The RAM memory type is 2400 MHz DDR4 dual-rank memory:
 
-  * 180 nodes have 256 GB_ of memory (10.7 GB_/core), 46.1 TB_ in total for all nodes.
-  * 12 nodes have 512 GB_ of memory (21.3 GB_/core), 6.1 TB_ in total for all nodes.
+  * 170 nodes have 256 GB_ of memory (10.7 GB_/core), 43.5 TB_ in total for all nodes.
+  * 16 nodes have 512 GB_ of memory (21.3 GB_/core), 8.2 TB_ in total for all nodes.
 
   Each server has a 240 GB_ local SSD hard disk.
 
