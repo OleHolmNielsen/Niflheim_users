@@ -1,0 +1,14 @@
+.. Hyperlink targets shared by several pages.
+.. This file is appended to every page via rst_epilog in conf.py.
+
+.. _RockyLinux: https://rockylinux.org/
+.. _Slurm: https://www.schedmd.com/
+.. _Broadwell: https://en.wikipedia.org/wiki/Broadwell_%28microarchitecture%29
+.. _Skylake: https://en.wikipedia.org/wiki/Skylake_(microarchitecture)
+.. _Cascade_Lake: https://en.wikipedia.org/wiki/Cascade_Lake_(microarchitecture)
+.. _Zen4: https://en.wikipedia.org/wiki/Zen_4
+.. _9474F: https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9474f.html
+.. _A100: https://www.nvidia.com/en-us/data-center/a100/
+.. _H200: https://www.nvidia.com/en-us/data-center/h200/
+.. _NVLink: https://en.wikipedia.org/wiki/NVLink
+.. _Muspelheim: https://en.wikipedia.org/wiki/Muspelheim

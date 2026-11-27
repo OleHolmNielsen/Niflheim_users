@@ -7,7 +7,7 @@ Niflheim Getting Started
 View the page contents in the menu bar on the left.
 
 Overview of the Niflheim cluster
-====================================
+================================
 
 * Compute nodes are described in the :ref:`Hardware` page.
 * RockyLinux_ 9 operating system (Linux_ OS). 
@@ -17,7 +17,6 @@ Overview of the Niflheim cluster
 * User support: Please see the :ref:`Niflheim_support` page.
 
 .. _Linux: https://en.wikipedia.org/wiki/Linux
-.. _RockyLinux: https://rockylinux.org/
 .. _EasyBuild modules: https://wiki.fysik.dtu.dk/Niflheim_system/EasyBuild_modules/
 .. _accounting_reports: https://wiki.fysik.dtu.dk/graphs/accounting_reports.html
 
@@ -39,8 +38,8 @@ This rule will ensure that if you build your own compiled code,
 it is going to run only on compatible compute node hardware,
 see :ref:`binary_compiled_code`.
 
-Niflheim's login nodes 
---------------------------
+Niflheim's login nodes
+----------------------
 
 All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.dk``:
 
@@ -98,18 +97,11 @@ All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.
 .. _SSH: https://en.wikipedia.org/wiki/Secure_Shell
 .. _Sapphire_Rapids: https://en.wikipedia.org/wiki/Sapphire_Rapids
 .. _Ice_Lake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
-.. _Cascade_Lake: https://en.wikipedia.org/wiki/Cascade_Lake_(microarchitecture)
-.. _Skylake: https://en.wikipedia.org/wiki/Skylake_(microarchitecture)
-.. _Broadwell: https://en.wikipedia.org/wiki/Broadwell_%28microarchitecture%29
-.. _Zen4: https://en.wikipedia.org/wiki/Zen_4
 .. _EPYC: https://en.wikipedia.org/wiki/Epyc
 .. _Genoa: https://en.wikichip.org/wiki/amd/cores/genoa
-.. _NVLink: https://en.wikipedia.org/wiki/NVLink
-.. _A100: https://www.nvidia.com/en-us/data-center/a100/
-.. _H200: https://www.nvidia.com/en-us/data-center/h200/
 
 Notes on the usage of login nodes
--------------------------------------
+---------------------------------
 
 * The login nodes are shared by many users, and no single user should monopolize any login nodes and disturb the other users.
 
@@ -147,8 +139,9 @@ You are encouraged to configure SSH_ keys on your own PC so that you can login t
 
 The SSH **public key** from your PC can be appended to the file ``$HOME/.ssh/authorized_keys`` to enable password-less logins.
 
-**WARNING:** DO NOT copy SSH keys from Niflheim to any external computer (for example, your PC) for reasons of security!
-The Niflheim SSH keys must only be used on the Niflheim system.
+.. warning::
+   DO NOT copy SSH keys from Niflheim to any external computer (for example, your PC) for reasons of security!
+   The Niflheim SSH keys must only be used on the Niflheim system.
 
 **Optional**: You may create SSH keys using this command on any Niflheim login node::
 
@@ -176,7 +169,7 @@ This may happen when jobs write temporary files to their ``$HOME`` directories o
 
 
 Access to directories of other users
----------------------------------------
+------------------------------------
 
 According to DTU's IT security policies, user home directories are personal and private,
 and you are **not permitted** to access in any way the directories of other users,
@@ -269,11 +262,12 @@ If the disk on your local machine is formatted as a Windows ExFAT_ filesystem (f
 
   rsync -rltv -e ssh sylg.fysik.dtu.dk:niflheim_directory/ USB-disk/
 
-**NOTICE** about ExFAT_ file systems: 
+.. note::
+   About ExFAT_ file systems:
 
-* ExFAT_ file systems do not support the concept of a symbolic_link_ (soft link) file.
-* File names **must not** contain ":" or other special characters, see `www.ntfs.com <https://www.ntfs.com/exfat-filename-dentry.htm>`_.
-  Such file names may be renamed using the Linux_ rename_ command.
+   * ExFAT_ file systems do not support the concept of a symbolic_link_ (soft link) file.
+   * File names **must not** contain ":" or other special characters, see `www.ntfs.com <https://www.ntfs.com/exfat-filename-dentry.htm>`_.
+     Such file names may be renamed using the Linux_ rename_ command.
 
 Windows users may use `WinSCP <https://winscp.net/eng/docs/introduction>`_ or `FileZilla <https://filezilla-project.org/>`_, to do ``scp`` or ``sftp`` operations.
 
@@ -295,7 +289,6 @@ Here is a brief introduction to the usage of Slurm_:
 * `Slurm Quick Start Tutorial <https://www.ceci-hpc.be/slurm_tutorial.html>`_ from CÉCI in Belgium.
 * `Transitioning to SLURM from Moab/Torque <https://sites.google.com/a/case.edu/hpc-upgraded-cluster/slurm-cluster-commands>`_.
 
-.. _Slurm: https://www.schedmd.com/
 .. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
 .. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart.html
 .. _Slurm_docs: https://slurm.schedmd.com/
@@ -446,7 +439,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
 
 .. _HT: https://en.wikipedia.org/wiki/Hyper-threading
 .. _RTX3090: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
-.. _9474F: https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9474f.html
 
 Compute nodes and jobs
 ----------------------
@@ -610,7 +602,8 @@ For example, to display the number of CPUs limit or the ``MaxSubmitJobs`` limit:
   showuserlimits -l GrpTRES -s cpu
   showuserlimits -l MaxSubmitJobs
 
-**Notice**: Newly created users will have some lower limits for the first 30 days in order to prevent erroneous and bad usage of the system.
+.. note::
+   Newly created users will have some lower limits for the first 30 days in order to prevent erroneous and bad usage of the system.
 
 .. _limits: https://slurm.schedmd.com/resource_limits.html
 .. _Association_specific_limits: https://slurm.schedmd.com/resource_limits.html#assoc
@@ -664,7 +657,7 @@ Please note that Job_arrays_ are subject to the same :ref:`User_limits` as ordin
 .. _sbatch_arrays: https://slurm.schedmd.com/sbatch.html#OPT_array
 
 Viewing completed or failed job information
---------------------------------------------
+-------------------------------------------
 
 After your job has completed (or terminated), you can view job accounting data by inquiring the Slurm_ database.
 For example, to inquire about a specific job Id 1234::
@@ -683,10 +676,13 @@ You may inquire about many job parameters, to see a complete list run::
   sacct -e
 
 Correct usage of node types
-============================
+===========================
+
+.. warning::
+   Job scripts that do not use CPU cores or GPUs correctly may be rejected at submit time or be cancelled by the administrators.
 
 Usage of multi-CPU nodes
--------------------------
+------------------------
 
 The most modern compute nodes with many CPU cores should be utilized fully by the batch jobs::
 
@@ -700,8 +696,6 @@ If you have jobs that utilize **less than 40 CPU cores per node**, we request th
   xeon24el9 node jobs should utilize 24 CPU cores per node, but only in case 2 or more nodes are requested
 
 Please see also the list of `Compute node partitions`_.
-
-Job scripts that do not use CPU cores or GPUs correctly may be rejected at submit time or be cancelled by the administrators.
 
 Usage of BIG memory nodes
 -------------------------
@@ -727,17 +721,16 @@ Here are some special instructions for submitting jobs to the ``xeon32el9`` part
   Here, Slurm_ will allocate 4 cores and 3 TB of memory.
   This means that another job can run on the same node utilizing at most the remaining 28 cores and 1 TB of memory.
 
-Job scripts that do not use CPU cores correctly may be rejected at submit time or be cancelled by the administrators.
-
 Usage of GPU compute nodes
 --------------------------
 
 Please do not use the GPU partitions unless your group has been authorized to use GPUs.
 The appropriate Login_nodes_ for each GPU partition are listed in the :ref:`compute_node_partitions` table.
 
-**Notice:** The partition ``sm3090el9_devel`` with only 1 node (9 GPUs) is dedicated to software development and brief testing of GPU jobs.
-Please do not use more than 2 GPUs per job.
-**Production jobs** are not permitted in this partition!
+.. note::
+   The partition ``sm3090el9_devel`` with only 1 node (9 GPUs) is dedicated to software development and brief testing of GPU jobs.
+   Please do not use more than 2 GPUs per job.
+   **Production jobs** are not permitted in this partition!
 
 The appropriate Login_nodes_ must be used to build software for GPUs, since they have the same CPU architecture as the GPU-nodes.
 GPU-specific software modules will only be provided on GPU-compatible nodes.
@@ -768,8 +761,6 @@ so you should request 32 CPU cores per GPU.
 
 The nodes in the ``h200el9`` partition have 4 H200_ GPUs each and 96 "virtual" CPU cores,
 so you should request 24 CPU cores per GPU.
-
-Job scripts that do not use CPU cores or GPUs correctly may be rejected at submit time or be cancelled by the administrators.
 
 For further Slurm_ information see the GRES_ page.
 
@@ -803,9 +794,9 @@ If you work on different CPU architectures, it may be convenient to turn off Lmo
 
   export LMOD_IGNORE_CACHE=1
 
-**WARNING:**  With a software module system there is an important advice::
-
-  Do NOT modify manually the environment variable LD_LIBRARY_PATH
+.. warning::
+   With a software module system there is an important advice:
+   Do **NOT** manually modify the environment variable ``LD_LIBRARY_PATH``.
 
 .. _Lmod_User_Guide: https://lmod.readthedocs.io/en/latest/010_user.html
 
@@ -834,15 +825,15 @@ We currently provide these toolchains_:
     module load intel/2025b
     module list
 
-**WARNING:**
-You **MUST NOT** mix old and new modules! 
-If you get warnings such as::
+.. warning::
+   You **MUST NOT** mix old and new modules!
+   If you get warnings such as::
 
-    The following have been reloaded with a version change:
-      1) GCCcore/12.3.0 => GCCcore/14.3.0
+     The following have been reloaded with a version change:
+       1) GCCcore/12.3.0 => GCCcore/14.3.0
 
-then you are mixing toolchains! 
-Strange problems and code crashes are almost guaranteed!
+   then you are mixing toolchains!
+   Strange problems and code crashes are almost guaranteed!
 
 .. _toolchains: https://easybuild.readthedocs.io/en/latest/eb_list_toolchains.html
 .. _Intel_MPI: https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html
@@ -958,10 +949,11 @@ software modules with other Python packages installed in your venv.
       
       deactivate () {
 
-**Note:** This works well with Python from the 2025b toolchain.  But
-if you use older versions of our Python modules, then packages in the
-modules will override packages you install in your venv, which is
-*not* what you want.
+.. note::
+   This works well with Python from the 2025b toolchain.  But
+   if you use older versions of our Python modules, then packages in the
+   modules will override packages you install in your venv, which is
+   *not* what you want.
 
 Jupyter_Notebook_ on Niflheim
 =============================
@@ -977,11 +969,12 @@ On Niflheim we have installed Jupyter_Notebook_ software modules which you can l
 
 You have to select the correct *jupyter* version shown above, according to which compiler has been used to compile the other software you are using (such as GPAW_).
 
-**NOTE:** If you use a *Python virtual environment* (venv_), you need
-to register the virtual environment kernel with Jupyter before you can
-use it::
+.. note::
+   If you use a *Python virtual environment* (venv_), you need
+   to register the virtual environment kernel with Jupyter before you can
+   use it::
 
-  python -m ipykernel install --user --name=my_venv_name
+     python -m ipykernel install --user --name=my_venv_name
 
 You can now start the notebook server, connect to it from your
 laptop/desktop PC, and then select the kernel from your venv::
@@ -1026,7 +1019,7 @@ Using Jupyter_Notebook_ documents on Niflheim from DTU Physics
 4. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
 
 Using Jupyter_Notebook_ documents from home or elsewhere on a Linux or macOS_ PC
------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Use these instructions when you are located outside DTU Physics, and your laptop/desktop
 is running Linux_ or macOS_.
@@ -1065,7 +1058,7 @@ is running Linux_ or macOS_.
 7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
 
 Using Jupyter_Notebook_ documents on Niflheim from home or elsewhere on a Windows PC
-----------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------
 
 Use these instructions when you are located outside DTU Physics,
 and your laptop/desktop is running Microsoft Windows.
@@ -1149,7 +1142,7 @@ and
 .. _Singularity: https://en.wikipedia.org/wiki/Singularity_(software)
 
 Apptainer on Niflheim
------------------------
+---------------------
 
 We have installed Apptainer_ (current version: 1.5 from EPEL_) as RPM packages.
 
@@ -1180,7 +1173,7 @@ Application codes may also be on DockerHub_, for example an `OpenFOAM container 
 .. _Ubuntu: https://en.wikipedia.org/wiki/Ubuntu
 
 Apptainer batch jobs
-----------------------
+--------------------
 
 You can submit normal Slurm_ batch jobs to the queue running Apptainer_ containers just like any other executable.
 
@@ -1201,7 +1194,7 @@ To run a Apptainer_ container in parallel on 2 nodes and 10 CPU cores with MPI u
   mpirun -n $SLURM_NTASKS apptainer exec lolcow.sif cowsay 'How did you get out of the container?'
 
 Visual Studio Code
-=====================
+==================
 
 The *Visual Studio Code* (VS_code_) editor can be used on your personal desktop and make remote SSH connections to the Niflheim Login_nodes_.
 

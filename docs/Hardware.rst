@@ -46,8 +46,6 @@ Lenovo AMD EPYC 9474F servers
 
 .. _SD665_V3: https://lenovopress.lenovo.com/lp1612-lenovo-thinksystem-sd665-v3-server
 .. _DW612S: https://pubs.lenovo.com/dw612s_neptune_enclosure/
-.. _9474F: https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9474f.html
-.. _Zen4: https://www.amd.com/en/campaigns/epyc-9004-architecture
 
 Lenovo GPU servers with 4xH200 SXM4
 ---------------------------------------
@@ -65,7 +63,6 @@ Lenovo GPU servers with 4xH200 SXM4
   Installed in **July 2025** and **October 2026**.
 
 .. _SD650-N_V3: https://lenovopress.lenovo.com/lp1613-thinksystem-sd650-n-v3-server
-.. _H200: https://www.nvidia.com/en-us/data-center/h200/
 
 Lenovo Intel servers with 4 TB RAM memory
 --------------------------------------------
@@ -101,8 +98,6 @@ Lenovo GPU servers with 4xA100 SXM4
   Installed in **February 2024**.
 
 .. _SD650-N_V2: https://lenovopress.lenovo.com/lp1613-thinksystem-sd650-n-v2-server
-.. _A100: https://www.nvidia.com/en-us/data-center/a100/
-.. _NVLink: https://en.wikipedia.org/wiki/NVLink
 .. _8358: https://www.intel.com/content/www/us/en/products/sku/212282/intel-xeon-platinum-8358-processor-48m-cache-2-60-ghz/specifications.html
 
 Dell AMD server with Instinct MI210 GPU
@@ -207,9 +202,6 @@ Huawei Broadwell servers
 .. _Cornelis_Networks: https://www.cornelisnetworks.com/
 .. _Infiniband: http://en.wikipedia.org/wiki/InfiniBand
 .. _IceLake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
-.. _Cascade_Lake: https://en.wikipedia.org/wiki/Cascade_Lake_(microarchitecture)
-.. _Skylake: https://en.wikipedia.org/wiki/Skylake_(microarchitecture)
-.. _Broadwell: https://en.wikipedia.org/wiki/Broadwell_%28microarchitecture%29
 .. _AVX-512: https://en.wikipedia.org/wiki/AVX-512
 .. _Xeon_Gold_6348: https://www.intel.com/content/www/us/en/products/sku/212456/intel-xeon-gold-6348-processor-42m-cache-2-60-ghz/specifications.html
 .. _Xeon_Gold_5218R: https://ark.intel.com/content/www/us/en/ark/products/199342/intel-xeon-gold-5218r-processor-27-5m-cache-2-10-ghz.html

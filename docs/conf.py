@@ -5,7 +5,12 @@
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
+import os
 import sphinx_rtd_theme
+
+# Hyperlink targets shared by several pages are kept in links.inc
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'links.inc')) as _f:
+    rst_epilog = '\n' + _f.read()
 
 project = 'Niflheim users'
 copyright = '2025, Ole Holm Nielsen'

@@ -47,8 +47,6 @@ The Niflheim software stack is based upon:
 
 Please go the the :ref:`Niflheim_Getting_started` page for more information for users.
 
-.. _RockyLinux: https://rockylinux.org/
-.. _Slurm: https://www.schedmd.com/
 .. _Software_Modules: https://en.wikipedia.org/wiki/Environment_Modules_%28software%29
 
 The name Niflheim
@@ -57,7 +55,6 @@ The name Niflheim
 The NIFLHEIM cluster supercomputer was given a name through a naming competition held at the *CAMP research center* in the summer of 2002.
 
 .. _Niflheim_mythology: https://en.wikipedia.org/wiki/Niflheim
-.. _Muspelheim: https://en.wikipedia.org/wiki/Muspelheim
 
 About Niflheim_mythology_:
 In `Nordic mythology <https://en.wikipedia.org/wiki/Norse_mythology>`_

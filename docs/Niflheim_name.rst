@@ -7,7 +7,6 @@ The name Niflheim
 The NIFLHEIM cluster supercomputer was given a name through a naming competition held at the CAMP center in the summer of 2002.
 
 .. _Niflheim: http://en.wikipedia.org/wiki/Niflheim
-.. _Muspelheim: http://en.wikipedia.org/wiki/Muspelheim
 
 In `Nordic mythology <http://en.wikipedia.org/wiki/Norse_mythology>`_
 Niflheim_ is the land of fog and ice, and Niflheim_ is part of the `myth of creation <http://en.wikipedia.org/wiki/Norse_mythology#The_beginning>`_:
