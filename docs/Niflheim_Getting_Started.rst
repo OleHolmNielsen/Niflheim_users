@@ -60,11 +60,16 @@ All login nodes run RockyLinux_ 9, have 2 threads (Hyperthreading_) per CPU core
     - 256 GB
     - broadwell_el9
   * - | svol
-      | vid
       | thul
     - | xeon40el9
       | sm3090el9
-    - Intel Xeon Scalable Gold (Skylake_, AVX512_)
+    - 40 cores / 80 threads (2 sockets), Intel Xeon Gold 6148 (Skylake_, AVX512_)
+    - 384 GB
+    - skylake_el9
+  * - vid
+    - | xeon40el9
+      | sm3090el9
+    - 40 cores / 80 threads (2 sockets), Intel Xeon Gold 6138 (Skylake_, AVX512_)
     - 384 GB
     - skylake_el9
   * - surt
