@@ -780,7 +780,6 @@ Software environment modules
 
 The classical problem of maintaining multiple versions of software packages and compilers is solved using `Software Modules`_.
 
-.. _Software Modules: https://en.wikipedia.org/wiki/Environment_Modules_%28software%29
 
 Niflheim uses the Lmod_ implementation of software environment modules (we do not use the *modules* command which might be supplied by the OS).
 For creating modules we support the `EasyBuild modules`_ build and installation framework.

@@ -15,3 +15,4 @@
 .. _Ice_Lake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
 .. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 .. _RTX3090: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
+.. _Software Modules: https://en.wikipedia.org/wiki/Environment_Modules_%28software%29
