@@ -679,21 +679,18 @@ Please note that `Job arrays`_ are subject to the same :ref:`User_limits` as ord
 Viewing completed or failed job information
 -------------------------------------------
 
-After your job has completed (or terminated), you can view job accounting data by inquiring the Slurm_ database.
-For example, to inquire about a specific job Id 1234::
+After your job has completed (or terminated), you can view job accounting data from the Slurm_ database.
+We recommend the ``showjob`` command (located in ``/usr/local/bin``), which prints a nicely formatted summary of a job::
 
-  sacct -j 1234 -o jobid,jobname,user,Timelimit,Elapsed,NNodes,Partition,ExitCode,nodelist
+  showjob <jobid>
 
-If some jobs have failed or been cancelled, you can display a list of such jobs within a given time interval using a command such as::
+The argument may also be a job array task in the form ``<jobid>_<arraytaskid>``.
+The ``showjob`` command works for both running and completed jobs.
 
-  sacct -s FAILED,CANCELLED -X --starttime 2024-01-11T19:00 --endtime 2024-01-12T09:00 -o User,jobid,jobname%40,partition,State,ExitCode
+If you need further information, for example a list of all failed or cancelled jobs within a given time interval,
+please see the sacct_ command documentation.
 
-Here the ``--starttime`` indicates the *Start* and ``--endtime`` indicates the *End* of the desired time interval.
-The ``sacct`` manual page documents the *valid time formats*.
-
-You may inquire about many job parameters, to see a complete list run::
-
-  sacct -e
+.. _sacct: https://slurm.schedmd.com/sacct.html
 
 Correct usage of node types
 ===========================
