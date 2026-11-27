@@ -41,7 +41,7 @@ see :ref:`binary_compiled_code`.
 Niflheim's login nodes
 ----------------------
 
-All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.dk``:
+All login nodes run RockyLinux_ 9, have 2 threads (Hyperthreading_) per CPU core, and have the full hostname ``<name>.fysik.dtu.dk``:
 
 .. list-table::
   :header-rows: 1
@@ -56,7 +56,7 @@ All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.
       | slid2
       | slid
     - xeon24el9
-    - 24 cores, Intel Xeon E5-2650 v4 @ 2.20GHz (Broadwell_)
+    - 24 cores / 48 threads (2 sockets), Intel Xeon E5-2650 v4 @ 2.20GHz (Broadwell_)
     - 256 GB
     - broadwell_el9
   * - | svol
@@ -82,12 +82,12 @@ All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.
   * - sara
     - | xeon32el9
       | h200el9
-    - 32 cores, Intel Xeon Gold 6430 @ 2.10GHz (Sapphire_Rapids_, AVX512_)
+    - 32 cores / 64 threads (1 socket), Intel Xeon Gold 6430 @ 2.10GHz (Sapphire_Rapids_, AVX512_)
     - 512 GB
     - sapphirerapids_el9
   * - fjorm
     - epyc96el9
-    - 16 cores, AMD EPYC_ 9124 (Genoa_, Zen4_)
+    - 16 cores / 32 threads (1 socket), AMD EPYC_ 9124 (Genoa_, Zen4_)
     - 384 GB
     - epyc9004_el9
 
@@ -95,6 +95,7 @@ All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.
 * On ``fjorm``: Please build all applications for ``epyc96el9`` with the latest ``foss`` toolchain (see `Software environment modules`_ below)!
   Note that the ``epyc96el9`` compute nodes have 96 CPU cores, whereas ``fjorm`` has only 16.
 
+.. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 .. _AVX512: https://en.wikipedia.org/wiki/AVX-512
 .. _MKL: https://en.wikipedia.org/wiki/Math_Kernel_Library
 .. _AVX: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions
