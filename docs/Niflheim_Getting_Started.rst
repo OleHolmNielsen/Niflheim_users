@@ -163,6 +163,9 @@ The SSH **public key** from your PC can be appended to the file ``$HOME/.ssh/aut
    DO NOT copy SSH keys from Niflheim to any external computer (for example, your PC) for reasons of security!
    The Niflheim SSH keys must only be used on the Niflheim system.
 
+   You have to generate your own SSH keys on your own PC using your preferred SSH software.
+   For example, on Windows the PuTTY_ tool has a PuTTYgen tool.
+
 **Optional**: You may create SSH keys using this command on any Niflheim login node::
 
   authorized_keys
