@@ -42,41 +42,55 @@ see :ref:`binary_compiled_code`.
 Niflheim's login nodes 
 --------------------------
 
-* ``sylg.fysik.dtu.dk``, ``slid2.fysik.dtu.dk`` and ``slid.fysik.dtu.dk``:
- 
-  * Login node for :ref:`compute_node_partitions` ``xeon24el9`` (RockyLinux_ 9 OS).
-  * 24 CPU cores (Intel Xeon CPU E5-2650 v4 @ 2.20GHz Broadwell_), 256 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **broadwell_el9**.
+All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.dk``:
 
-* ``svol.fysik.dtu.dk``, ``vid.fysik.dtu.dk`` and ``thul.fysik.dtu.dk``:
+.. list-table::
+  :header-rows: 1
+  :widths: 2 3 5 2 3
 
-  * Login node for :ref:`compute_node_partitions` ``xeon40el9`` as well as ``sm3090el9`` (RockyLinux_ 9 OS).
-  * Intel Xeon Scalable Gold Skylake_ CPUs with AVX512_ vector instructions, 384 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **skylake_el9**.
+  * - Login nodes
+    - Partitions
+    - CPU
+    - RAM
+    - CPU_ARCH
+  * - | sylg
+      | slid2
+      | slid
+    - xeon24el9
+    - 24 cores, Intel Xeon E5-2650 v4 @ 2.20GHz (Broadwell_)
+    - 256 GB
+    - broadwell_el9
+  * - | svol
+      | vid
+      | thul
+    - | xeon40el9
+      | sm3090el9
+    - Intel Xeon Scalable Gold (Skylake_, AVX512_)
+    - 384 GB
+    - skylake_el9
+  * - | surt
+      | hrid
+    - | xeon56el9
+      | a100el9
+    - 24 cores, Intel Xeon Gold 6348 @ 2.60GHz (Ice_Lake_, AVX512_)
+    - 128 GB
+    - icelake_el9
+  * - sara
+    - | xeon32el9
+      | h200el9
+    - 32 cores, Intel Xeon Gold 6430 @ 2.10GHz (Sapphire_Rapids_, AVX512_)
+    - 512 GB
+    - sapphirerapids_el9
+  * - fjorm
+    - epyc96el9
+    - 16 cores, AMD EPYC_ 9124 (Genoa_, Zen4_)
+    - 384 GB
+    - epyc9004_el9
 
-* ``surt.fysik.dtu.dk`` and ``hrid.fysik.dtu.dk``:
+* On ``surt``, ``hrid`` and ``sara``: Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
+* On ``fjorm``: Please build all applications for ``epyc96el9`` with the latest ``foss`` toolchain (see `Software environment modules`_ below)!
+  Note that the ``epyc96el9`` compute nodes have 96 CPU cores, whereas ``fjorm`` has only 16.
 
-  * Login node for :ref:`compute_node_partitions` ``xeon56el9`` and ``a100el9`` (RockyLinux_ 9 OS).
-  * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
-  * 24 CPU cores (Intel Xeon Gold 6348 CPU @ 2.60GHz Ice_Lake_ with AVX512_ vector instructions), 128 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **icelake_el9**.
-
-* ``sara.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon32el9`` and ``h200el9`` (RockyLinux_ 9 OS).
-  * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
-  * 32 CPU cores (Intel(R) Xeon(R) Gold 6430 CPU @ 2.10GHz Sapphire_Rapids_ with AVX512_ vector instructions), 512 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **sapphirerapids_el9**.
-
-* ``fjorm.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``epyc96el9`` (RockyLinux_ 9 OS).
-  * Please build all applications for ``epyc96el9`` with the latest ``foss`` toolchain (see `Software environment modules`_ below)!
-  * 16 CPU cores (AMD EPYC_ 9124 Genoa_ Zen4_), 384 GB of RAM memory.
-    Note that the **epyc96el9** partition compute nodes have 96 CPU cores.
-  * Refer to this as CPU_ARCH= **epyc9004_el9**.
-
-.. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 .. _AVX512: https://en.wikipedia.org/wiki/AVX-512
 .. _MKL: https://en.wikipedia.org/wiki/Math_Kernel_Library
 .. _AVX: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions
@@ -300,18 +314,18 @@ To display the status of all available Slurm_ partitions use the ``showpartition
 Niflheim contains a number of node partitions with different types of CPU architecture hardware and the corresponding recommended Login_nodes_:
 
 .. list-table::
-  :widths: 2 1 1 3 2 2 2 
+  :header-rows: 1
+  :widths: 2 1 3 2 2 2
 
-  * - **Partition**
+  * - Partition
     - | Login
       | nodes
-    - OS
-    - | **CPU+GPU** 
+    - | CPU+GPU
       | architectures
-    - | **CPU**
+    - | CPU
       | cores
-    - **RAM**
-    - | **/tmp**
+    - RAM
+    - | /tmp
       | disk
   * - | xeon24el9
       | xeon24el9_test
@@ -319,14 +333,12 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - | slid
       | slid2
       | sylg
-    - EL9
     - Broadwell_
     - 24
     - 254 GB
     - 140 GB
   * - xeon24el9_512
     - slid
-    - EL9
     - Broadwell_
     - 24
     - 512 GB
@@ -335,7 +347,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - | vid
       | svol
       | thul
-    - EL9
     - | Skylake_
       | Cascade_Lake_
     - 40
@@ -345,7 +356,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - | vid
       | svol
       | thul
-    - EL9
     - Skylake_
     - 40
     - 760 GB
@@ -353,7 +363,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
   * - xeon56el9
     - | surt
       | hrid
-    - EL9
     - Ice_Lake_
     - 56
     - 512 GB
@@ -361,14 +370,12 @@ Niflheim contains a number of node partitions with different types of CPU archit
   * - | xeon32el9
       | xeon32el9_week
     - sara
-    - EL9
     - Sapphire_Rapids_
     - 32 
     - 4096 GB
     - 14 TB
   * - epyc96el9
     - fjorm
-    - EL9
     - | EPYC_ Zen4_ 
       | 9474F_
     - 96
@@ -380,7 +387,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - | vid
       | svol
       | thul
-    - EL9
     - | Cascade_Lake_ +
       | RTX3090_ GPUs 
       | (24 GB)
@@ -393,7 +399,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
       | a100el9_week
     - | surt
       | hrid
-    - EL9
     - | Ice_Lake_ +
       | 4* A100_ GPUs 
       | (80 GB)
@@ -404,7 +409,6 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - 1.7 TB
   * - h200el9
     - sara
-    - EL9
     - | Sapphire_Rapids_ +
       | 4* H200_ GPUs 
       | (141 GB)
@@ -618,11 +622,11 @@ Fairshare usage
 We have defined the following Slurm_ FairShare_ default parameters:
 
 .. list-table::
+  :header-rows: 1
   :widths: 4 4
 
-  * - **User type**
-    - **FairShare**
-
+  * - User type
+    - FairShare
   * - VIP/PhD
     - 3%
   * - Student
@@ -729,11 +733,7 @@ Usage of GPU compute nodes
 --------------------------
 
 Please do not use the GPU partitions unless your group has been authorized to use GPUs.
-The appropriate Login_nodes_ (EL9 RockyLinux_ 9) for GPU partitions are:
-
-* Partition ``sm3090el9``: **vid**, **svol** and **thul** (EL9 Skylake_ CPU)
-* Partition ``a100el9``: **surt** and **hrid** (EL9 Ice_Lake_ CPU)
-* Partition ``h200el9``: **sara** (EL9 Sapphire_Rapids_ CPU)
+The appropriate Login_nodes_ for each GPU partition are listed in the :ref:`compute_node_partitions` table.
 
 **Notice:** The partition ``sm3090el9_devel`` with only 1 node (9 GPUs) is dedicated to software development and brief testing of GPU jobs.
 Please do not use more than 2 GPUs per job.
@@ -774,7 +774,6 @@ Job scripts that do not use CPU cores or GPUs correctly may be rejected at submi
 For further Slurm_ information see the GRES_ page.
 
 .. _CUDA: https://en.wikipedia.org/wiki/CUDA
-.. _Tesla: https://www.nvidia.com/object/tesla-servers.html
 .. _GRES: https://slurm.schedmd.com/gres.html
 
 Software environment modules
@@ -899,7 +898,6 @@ If you use `EasyBuild modules`_ you can define your private module directory in 
 and then build and install `EasyBuild modules`_ into ``$HOME/modules``.
 If you need help with this, please write to the :ref:`Niflheim_support` E-mail. 
 
-.. _Environment_modules: https://modules.sourceforge.net/
 .. _Lmod: https://lmod.readthedocs.io/en/latest/
 
 Please note that the :ref:`niflheim` is a heterogeneous cluster comprising several generations of CPUs,
@@ -996,7 +994,6 @@ server is running.
   
 .. _Python: https://en.wikipedia.org/wiki/Python_(programming_language)
 .. _venv: https://docs.python.org/3/library/venv.html
-.. _Jupyter: https://en.wikipedia.org/wiki/Project_Jupyter
 .. _Jupyter_Notebook: https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html
 
 Restrictions on the use of Jupyter Notebook
@@ -1007,8 +1004,6 @@ Restrictions on the use of Jupyter Notebook
 * The web-server on port 8888 can only be accessed from a PC on the *DTU Physics* cabled network (which includes *demon*).
 
 * The ``jupyter`` command starts a special web-server on the Login_nodes_ serving a network port number 8888 (plus/minus a small number).
-
-.. _jupyter_dtu_physics:
 
 Using Jupyter_Notebook_ documents on Niflheim from DTU Physics
 --------------------------------------------------------------
@@ -1028,14 +1023,7 @@ Using Jupyter_Notebook_ documents on Niflheim from DTU Physics
    Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
    Paste that URL into a browser on your local machine.
 
-4. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server** so you do not tie up valuable resources (mainly RAM and port numbers).
-
-   You shut down *Jupyter* by either:
-
-   a. Pressing **Control-C twice** in the terminal running the ``jupyter`` command, *or*
-   b. Clicking on the **Quit button** on the Jupyter_Notebook_ overview page
-
-      This is **not** the same as the ``Logout`` buttons on each notebook, which will disconnect your browser from the Jupyter_Notebook_ server, but actually leave Jupyter_Notebook_ running on the Login_nodes_.
+4. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
 
 Using Jupyter_Notebook_ documents from home or elsewhere on a Linux or macOS_ PC
 -----------------------------------------------------------------------------------
@@ -1074,8 +1062,7 @@ is running Linux_ or macOS_.
 
 6. Open a browser, and cut-and-paste the address starting with ``http://localhost`` into your browser.
 
-7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server!** See point 4
-   in the instructions for :ref:`usage from DTU Physics <jupyter_dtu_physics>`.
+7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
 
 Using Jupyter_Notebook_ documents on Niflheim from home or elsewhere on a Windows PC
 ----------------------------------------------------------------------------------------
@@ -1115,8 +1102,22 @@ and your laptop/desktop is running Microsoft Windows.
 
 6. Open a browser, and cut-and-paste the address starting with ``http://localhost`` or ``http://127.0.0.1`` into your browser.
 
-7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server!** See point 4
-   in the instructions for :ref:`usage from DTU Physics <jupyter_dtu_physics>`.
+7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server**, see :ref:`jupyter_shutdown`.
+
+.. _jupyter_shutdown:
+
+Shutting down the Jupyter server
+--------------------------------
+
+Once you are done using your notebooks, **remember to shut down the Jupyter server**
+so you do not tie up valuable resources (mainly RAM and port numbers).
+You shut down *Jupyter* by either:
+
+a. Pressing **Control-C twice** in the terminal running the ``jupyter`` command, *or*
+b. Clicking on the **Quit button** on the Jupyter_Notebook_ overview page.
+
+This is **not** the same as the ``Logout`` buttons on each notebook, which will disconnect your browser from the Jupyter_Notebook_ server,
+but actually leave Jupyter_Notebook_ running on the Login_nodes_.
 
 Containers on Niflheim
 ======================
