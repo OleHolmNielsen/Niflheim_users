@@ -9,6 +9,7 @@ This page contains the documentation of Niflheim for end users.
 
    Niflheim_Getting_Started
    Niflheim_scratch_servers
+   Jupyter_Notebook
    File_security_on_Niflheim
    Acceptable_Use_Policy
    Niflheim_support

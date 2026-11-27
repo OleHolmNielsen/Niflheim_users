@@ -16,3 +16,10 @@
 .. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 .. _RTX3090: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
 .. _Software Modules: https://en.wikipedia.org/wiki/Environment_Modules_%28software%29
+.. _Linux: https://en.wikipedia.org/wiki/Linux
+.. _DTU_VPN: https://www.inside.dtu.dk/en/medarbejder/it-og-telefoni/it-systemer-og-retningslinjer/it-systemer-og-vaerktoejer/it-systemer-ait/vpn
+.. _SSH: https://en.wikipedia.org/wiki/Secure_Shell
+.. _macOS: https://en.wikipedia.org/wiki/MacOS
+.. _MobaXterm: https://mobaxterm.mobatek.net/
+.. _GPAW: https://gpaw.readthedocs.io/
+.. _venv: https://docs.python.org/3/library/venv.html
