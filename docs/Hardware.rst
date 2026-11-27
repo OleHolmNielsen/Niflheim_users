@@ -170,7 +170,7 @@ Dell Skylake servers
 Huawei Broadwell servers
 ------------------------
 
-* **186 24-core nodes** `Huawei XH620 v3 <https://e.huawei.com/en/products/cloud-computing-dc/servers/x-series/xh620-v3>`_
+* **186 24-core nodes** Huawei XH620 v3
   with two Intel Broadwell_ Xeon_E5-2650_v4_ 12-core CPUs (a total of 4464 cores) running at 2.20 GHz (up to 2.90 GHz in Turbo_mode_).
 
   Peak speed: 845 GFLOPS_/node, 157 TFLOPS_ in total for all nodes.
