@@ -67,11 +67,16 @@ All login nodes run RockyLinux_ 9 and have the full hostname ``<name>.fysik.dtu.
     - Intel Xeon Scalable Gold (Skylake_, AVX512_)
     - 384 GB
     - skylake_el9
-  * - | surt
-      | hrid
+  * - surt
     - | xeon56el9
       | a100el9
-    - 24 cores, Intel Xeon Gold 6348 @ 2.60GHz (Ice_Lake_, AVX512_)
+    - 56 cores / 112 threads (2 sockets), Intel Xeon Gold 6348 @ 2.60GHz (Ice_Lake_, AVX512_)
+    - 512 GB
+    - icelake_el9
+  * - hrid
+    - | xeon56el9
+      | a100el9
+    - 12 cores / 24 threads (1 socket), Intel Xeon Silver 4310 @ 2.10GHz (Ice_Lake_, AVX512_)
     - 128 GB
     - icelake_el9
   * - sara
