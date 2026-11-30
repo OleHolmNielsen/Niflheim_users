@@ -1,6 +1,6 @@
 /* Colors: change them here */
 .rst-content {
-  --h2-color: #79238e;  --h2-open: #4f175d;   /* sections: DTU purple, darker when open */
+  --h2-color: #2980b9;  --h2-open: #1a5276;   /* sections: Sphinx theme blue, darker when open */
   --h3-color: #00695c;  --h3-tint: #dff2ef;   /* subsections: green */
 }
 .rst-content h2 { color: var(--h2-color); }
