@@ -4,7 +4,7 @@
 Niflheim Getting Started
 ========================
 
-View the page contents in the menu bar on the left.
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Overview of the Niflheim cluster
 ================================
@@ -567,7 +567,7 @@ To hold or release a jobid *xxx* use the scontrol_ command::
   scontrol release xxx 	Release a held job
 
 View status of jobs and nodes
-.............................
+-----------------------------
 
 You can view your jobs (running, pending, etc.) with squeue_ like these examples::
 
@@ -592,7 +592,7 @@ You may use this information to determine if your jobs are behaving correctly in
 .. _User_limits:
 
 User limits on batch jobs
-.........................
+-------------------------
 
 Slurm_ has been configured with several limits_ parameters, for example:
 
@@ -630,7 +630,7 @@ For example, to display the number of CPUs limit or the ``MaxSubmitJobs`` limit:
 .. _QOS specific limits: https://slurm.schedmd.com/resource_limits.html#qos
 
 Fairshare usage
-...............
+---------------
 
 We have defined the following Slurm_ FairShare_ default parameters:
 
@@ -656,7 +656,7 @@ To display job FairShare_ priority values use::
 .. _FairShare: https://slurm.schedmd.com/priority_multifactor.html#fairshare
 
 Job arrays
-..........
+----------
 
 `Job arrays`_ offer a mechanism for submitting and managing large collections of similar batch jobs quickly and easily.
 `Job arrays`_ will have some `additional environment variables <https://slurm.schedmd.com/job_array.html#env_vars>`_

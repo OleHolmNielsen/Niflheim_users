@@ -39,3 +39,16 @@ language = 'en'
 html_theme = 'sphinx_rtd_theme'
 # html_theme = 'classic'
 # html_static_path = ['_static']
+
+html_static_path = ['_static']
+
+# Pages whose main sections can be collapsed
+collapsible_pages = ['Niflheim_Getting_Started']
+
+def add_collapse(app, pagename, templatename, context, doctree):
+    if pagename in collapsible_pages:
+        app.add_js_file('collapse.js')
+        app.add_css_file('collapse.css')
+
+def setup(app):
+    app.connect('html-page-context', add_collapse)
