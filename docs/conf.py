@@ -13,7 +13,7 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'links.inc'))
     rst_epilog = '\n' + _f.read()
 
 project = 'Niflheim users'
-copyright = '2025, Ole Holm Nielsen'
+copyright = '2026, Ole Holm Nielsen'
 author = 'Ole Holm Nielsen'
 
 version = '24.07'
