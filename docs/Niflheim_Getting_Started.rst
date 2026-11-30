@@ -787,8 +787,10 @@ For further Slurm_ information see the GRES_ page.
 Software environment modules
 ============================
 
-The classical problem of maintaining multiple versions of software packages and compilers is solved using `Software Modules`_.
+Introduction to software modules
+--------------------------------
 
+The classical problem of maintaining multiple versions of software packages and compilers is solved using `Software Modules`_.
 
 Niflheim uses the Lmod_ implementation of software environment modules (we do not use the *modules* command which might be supplied by the OS).
 For creating modules we support the `EasyBuild modules`_ build and installation framework.
@@ -796,7 +798,7 @@ For creating modules we support the `EasyBuild modules`_ build and installation 
 The Lmod_ command ``module`` (and its brief equivalent form ``ml``) is installed on all nodes.
 
 Read the `Lmod User Guide`_ to learn about usage of modules.
-For example, to list available modules::
+For example, to list available modules the following commands are identical::
 
   module avail
   ml av
