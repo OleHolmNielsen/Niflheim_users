@@ -927,6 +927,12 @@ You can check which CPU architecture the GCC compiler detects on the current nod
   gcc -march=native -Q --help=target | grep march | awk '{print $2}'
   skylake-avx512
 
+or use the cpuid_ command::
+
+  cpuid -1 | grep '(synth)'
+
+.. _cpuid: http://www.etallen.com/cpuid.html
+
 GPAW and ASE software on Niflheim
 =================================
 
