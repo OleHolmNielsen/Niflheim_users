@@ -6,8 +6,8 @@ Jupyter Notebook on Niflheim
 
 Click on a heading to expand or collapse it, or use the menu bar on the left.
 
-.. Contents::
-   :local:
+Overview
+--------
 
 `Jupyter Notebook`_ documents are produced by the *Jupyter Notebook App*, which contain both computer code (e.g. Python_) and rich text elements (paragraph, equations, figures, links, etc…). 
 Notebook documents are both human-readable documents containing the analysis description and the results (figures, tables, etc..) as well as executable documents which can be run to perform data analysis.

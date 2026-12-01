@@ -6,8 +6,6 @@ Acceptable Use Policy for the Niflheim Linux supercomputer cluster
 
 Click on a heading to expand or collapse it, or use the menu bar on the left.
 
-.. Contents::
-
 Version of 30 January 2026
 
 INTRODUCTION
