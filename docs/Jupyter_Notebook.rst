@@ -4,6 +4,8 @@
 Jupyter Notebook on Niflheim
 ============================
 
+Click on a heading to expand or collapse it, or use the menu bar on the left.
+
 .. Contents::
    :local:
 

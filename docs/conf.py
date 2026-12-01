@@ -42,11 +42,12 @@ html_theme = 'sphinx_rtd_theme'
 
 html_static_path = ['_static']
 
-# Pages whose main sections can be collapsed
-collapsible_pages = ['Niflheim_Getting_Started']
+# Make the sections of all pages collapsible, except these pages:
+not_collapsible_pages = ['niflheim']
 
 def add_collapse(app, pagename, templatename, context, doctree):
-    if pagename in collapsible_pages:
+    # The search and index pages have no doctree
+    if doctree is not None and pagename not in not_collapsible_pages:
         app.add_js_file('collapse.js')
         app.add_css_file('collapse.css')
 

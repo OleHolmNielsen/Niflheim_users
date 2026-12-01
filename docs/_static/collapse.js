@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const label = [...heading.childNodes].filter((n) => !(n.classList && n.classList.contains('headerlink')));
     btn.append(...label);
     heading.prepend(btn);
+    // ".. contents::" makes headings link back to the list: keep only the text
+    btn.querySelectorAll('a').forEach((link) => link.replaceWith(...link.childNodes));
     const set = (open) => {
       // "until-found" lets the browser's Ctrl+F search collapsed text
       if (open) body.removeAttribute('hidden');

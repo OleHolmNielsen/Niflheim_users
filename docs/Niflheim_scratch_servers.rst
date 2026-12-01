@@ -4,6 +4,8 @@
  Home storage vs Scratch storage
 =================================
 
+Click on a heading to expand or collapse it, or use the menu bar on the left.
+
 Niflheim provides two main types of user storage: **home storage** and **scratch storage**. These file systems are configured the same way in terms of access and day-to-day use. The key difference is **backup**.
 
 Home storage (backed up)
