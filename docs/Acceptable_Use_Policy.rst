@@ -8,6 +8,8 @@ Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Version of 30 January 2026
 
+.. rst-class:: start-open
+
 INTRODUCTION
 ============
 
@@ -19,10 +21,14 @@ INTRODUCTION
 
 1.4 DTU reserves the right to monitor the usage of and access to Niflheim.
 
+.. rst-class:: start-open
+
 GENERAL FACILITY USE PARTY RESPONSIBILITIES
 ===========================================
 
 2.1 The *Facility Use Party* is accountable for their own actions when using Niflheim.
+
+.. rst-class:: start-open
 
 PROHIBITED USE
 ==============
