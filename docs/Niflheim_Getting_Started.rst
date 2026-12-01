@@ -766,6 +766,11 @@ you **must** submit jobs with 80/10 = **8 CPUs per GPU**::
 
   #SBATCH -n 8
 
+Please **do not specify memory** for your jobs!  
+In stead, request the correct number of CPUs.
+Please remember that some GPU nodes have only limited RAM memory (192 GB for 10 GPUs in some ``sm3090el9`` nodes),
+so each GPU is only allowed to use 19 GB memory.
+
 For example, to submit a batch job to 1 GPU on 8 CPU cores of a node in the ``sm3090el9`` partition::
 
   #SBATCH --partition=sm3090el9
