@@ -30,14 +30,14 @@ If you are outside of DTU, please log in to the `DTU VPN`_ service or the G-data
 
 .. _G-databar: https://www.gbar.dtu.dk/
 
+Niflheim's login nodes
+----------------------
+
 It is recommended to login to the node type identical to the compute nodes onto which you submit batch jobs,
 see :ref:`compute_node_partitions` and the :ref:`Hardware` page.
 This rule will ensure that if you build your own compiled code,
 it is going to run only on compatible compute node hardware,
 see :ref:`binary_compiled_code`.
-
-Niflheim's login nodes
-----------------------
 
 All login nodes run RockyLinux_ 9, have 2 threads (Hyperthreading_) per CPU core, and have the full hostname ``<name>.fysik.dtu.dk``:
 
