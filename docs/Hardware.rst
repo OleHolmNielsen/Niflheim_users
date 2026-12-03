@@ -116,6 +116,8 @@ Dell Ice Lake servers
 
   Installed in **December 2021**.
 
+.. _Ice Lake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
+
 SuperMicro servers
 ------------------
 
@@ -133,6 +135,7 @@ SuperMicro servers
   Installed in **December 2020 and July 2021**.
 
 .. _SYS-4029GP-TRT2: https://www.supermicro.com/en/products/system/4U/4029/SYS-4029GP-TRT2.cfm
+.. _Xeon Gold 5218R: https://www.intel.com/content/www/us/en/products/sku/199342/intel-xeon-gold-5218r-processor-27-5m-cache-2-10-ghz/specifications.html
 
 Dell Cascade Lake Refresh servers
 ---------------------------------
@@ -148,6 +151,8 @@ Dell Cascade Lake Refresh servers
   The network interconnect is **100 Gbit/s** `Cornelis Networks`_ (previously Intel) OmniPath_.
 
   Installed in **October 2020**.
+
+.. _Xeon Gold 6242R: https://www.intel.com/content/www/us/en/products/sku/199352/intel-xeon-gold-6242r-processor-35-75m-cache-3-10-ghz/specifications.html
 
 Dell Skylake servers
 --------------------
@@ -166,6 +171,8 @@ Dell Skylake servers
   The network interconnect is **100 Gbit/s** `Cornelis Networks`_ (previously Intel) OmniPath_.
 
   Installed in **April 2019**.
+
+.. _Xeon Gold 6148: https://www.intel.com/content/www/us/en/products/sku/120489/intel-xeon-gold-6148-processor-27-5m-cache-2-40-ghz/specifications.html
 
 Huawei Broadwell servers
 ------------------------

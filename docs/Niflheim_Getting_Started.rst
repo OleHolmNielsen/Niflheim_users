@@ -142,8 +142,7 @@ are stored in the directory ``$HOME/.ssh/`` on Linux_ systems.
 
 You are encouraged to configure SSH_ keys on your own PC so that you can login to Niflheim without entering a password:
 
-* Linux_ users: See for example 
-  `Creating an SSH Key Pair and Configuring Public Key Authentication on a Server <https://www.linode.com/docs/guides/use-public-key-authentication-with-ssh/>`_.
+* Linux_ users: See for example `How to Use ssh-keygen to Generate a New SSH Key? <https://www.ssh.com/academy/ssh/keygen>`_.
 
 * macOS_ users: See for example `Manually generating your SSH key in macOS
   <https://docs.joyent.com/public-cloud/getting-started/ssh-keys/generating-an-ssh-key-manually/manually-generating-your-ssh-key-in-mac-os-x>`_.
@@ -1080,7 +1079,7 @@ Visual Studio Code
 The *Visual Studio Code* (`VS Code`_) editor can be used on your personal desktop and make remote SSH connections to the Niflheim :ref:`login nodes <Login_nodes>`.
 
 The DTU `course 02002/02003: Computer Programming <https://02002.compute.dtu.dk/index.html>`_
-has some material in the page `Using VSCode <https://02002.compute.dtu.dk/vscode/index.html>`_.
+has some material.
 
 There is a bug with remote SSH connections from `VS Code`_ which will leave processes behind on the remote server,
 even after you quit `VS Code`_, see `VS Code bug 8546`_.
