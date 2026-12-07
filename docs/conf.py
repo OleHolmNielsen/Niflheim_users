@@ -5,10 +5,15 @@
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
+import os
 import sphinx_rtd_theme
 
+# Hyperlink targets shared by several pages are kept in links.inc
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'links.inc')) as _f:
+    rst_epilog = '\n' + _f.read()
+
 project = 'Niflheim users'
-copyright = '2025, Ole Holm Nielsen'
+copyright = '2026, Ole Holm Nielsen'
 author = 'Ole Holm Nielsen'
 
 version = '24.07'
@@ -20,6 +25,7 @@ release = '24.07'
 # extensions = []
 extensions = [
     'sphinx_rtd_theme',
+    'sphinx_copybutton',
 ]
 
 templates_path = ['_templates']
@@ -34,3 +40,25 @@ language = 'en'
 html_theme = 'sphinx_rtd_theme'
 # html_theme = 'classic'
 # html_static_path = ['_static']
+
+html_static_path = ['_static']
+html_css_files = ['custom.css']
+
+# Most code blocks are shell commands
+highlight_language = 'bash'
+
+# Copy buttons on code blocks: omit the "$ " prompt, and then also the output
+copybutton_prompt_text = '$ '
+copybutton_line_continuation_character = '\\'
+
+# Make the sections of all pages collapsible, except these pages:
+not_collapsible_pages = ['niflheim']
+
+def add_collapse(app, pagename, templatename, context, doctree):
+    # The search and index pages have no doctree
+    if doctree is not None and pagename not in not_collapsible_pages:
+        app.add_js_file('collapse.js')
+        app.add_css_file('collapse.css')
+
+def setup(app):
+    app.connect('html-page-context', add_collapse)

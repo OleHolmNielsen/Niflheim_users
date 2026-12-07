@@ -4,23 +4,20 @@
 Niflheim Getting Started
 ========================
 
-View the page contents in the menu bar on the left.
-See the :ref:`Access_to_Niflheim` section about getting access.
+Click on a heading to expand or collapse it, or use the menu bar on the left.
 
 Overview of the Niflheim cluster
-====================================
+================================
 
 * Compute nodes are described in the :ref:`Hardware` page.
-* RockyLinux_ 9 operating system (Linux_ OS). Older RockyLinux_ 8 nodes are being upgraded to 9.
+* RockyLinux_ 9 operating system (Linux_ OS). 
 * Slurm_ batch queueing system.
 * `Software Modules`_ using Lmod_ and `EasyBuild modules`_.
-* Usage accounting_reports_ (access restricted to the DTU network).
+* Usage `accounting reports`_ (access restricted to the DTU network).
 * User support: Please see the :ref:`Niflheim_support` page.
 
-.. _Linux: https://en.wikipedia.org/wiki/Linux
-.. _RockyLinux: https://rockylinux.org/
 .. _EasyBuild modules: https://wiki.fysik.dtu.dk/Niflheim_system/EasyBuild_modules/
-.. _accounting_reports: https://wiki.fysik.dtu.dk/graphs/accounting_reports.html
+.. _accounting reports: https://wiki.fysik.dtu.dk/graphs/accounting_reports.html
 
 .. _Login_nodes:
 
@@ -29,10 +26,12 @@ Login to Niflheim
 
 See the :ref:`Access_to_Niflheim` section about getting access.
 Login to *Niflheim* is available using SSH_ **only** from within the DTU network.
-If you are outside of DTU, please log in to the DTU_VPN_ service or the G-databar_ first.
+If you are outside of DTU, please log in to the `DTU VPN`_ service or the G-databar_ first.
 
-.. _DTU_VPN: https://www.inside.dtu.dk/en/medarbejder/it-og-telefoni/it-systemer-og-retningslinjer/it-systemer-og-vaerktoejer/it-systemer-ait/vpn
 .. _G-databar: https://www.gbar.dtu.dk/
+
+Niflheim's login nodes
+----------------------
 
 It is recommended to login to the node type identical to the compute nodes onto which you submit batch jobs,
 see :ref:`compute_node_partitions` and the :ref:`Hardware` page.
@@ -40,82 +39,89 @@ This rule will ensure that if you build your own compiled code,
 it is going to run only on compatible compute node hardware,
 see :ref:`binary_compiled_code`.
 
-Niflheim's login nodes 
---------------------------
+All login nodes run RockyLinux_ 9, have 2 threads (Hyperthreading_) per CPU core, and have the full hostname ``<name>.fysik.dtu.dk``:
 
-* ``slid.fysik.dtu.dk``:
- 
-  * Login node for :ref:`compute_node_partitions` ``xeon24el9`` (RockyLinux_ 9 OS).
-  * 24 CPU cores (Intel Xeon CPU E5-2650 v4 @ 2.20GHz Broadwell_), 256 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **broadwell_el9**.
+.. list-table::
+  :header-rows: 1
+  :widths: 2 3 5 2 3
 
-* ``sylg.fysik.dtu.dk`` and ``slid2.fysik.dtu.dk``:
- 
-  * Login node for :ref:`compute_node_partitions` ``xeon24el8`` (RockyLinux_ 8 OS).
-  * 24 CPU cores (Intel Xeon CPU E5-2650 v4 @ 2.20GHz Broadwell_), 256 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **broadwell_el8**.
+  * - Login nodes
+    - Partitions
+    - CPU
+    - RAM
+    - CPU_ARCH
+  * - | sylg
+      | slid2
+      | slid
+    - xeon24el9
+    - | Intel Xeon E5-2650 v4 @ 2.20GHz
+      | 24 cores / 48 threads (2 sockets)
+      | Broadwell_
+    - 256 GB
+    - broadwell_el9
+  * - | svol
+      | thul
+    - | xeon40el9
+      | sm3090el9
+    - | Intel Xeon Gold 6148
+      | 40 cores / 80 threads (2 sockets)
+      | Skylake_, AVX512_
+    - 384 GB
+    - skylake_el9
+  * - vid
+    - | xeon40el9
+      | sm3090el9
+    - | Intel Xeon Gold 6138
+      | 40 cores / 80 threads (2 sockets)
+      | Skylake_, AVX512_
+    - 384 GB
+    - skylake_el9
+  * - surt
+    - | xeon56el9
+      | a100el9
+    - | Intel Xeon Gold 6348 @ 2.60GHz
+      | 56 cores / 112 threads (2 sockets)
+      | `Ice Lake`_, AVX512_
+    - 512 GB
+    - icelake_el9
+  * - hrid
+    - | xeon56el9
+      | a100el9
+    - | Intel Xeon Silver 4310 @ 2.10GHz
+      | 12 cores / 24 threads (1 socket)
+      | `Ice Lake`_, AVX512_
+    - 128 GB
+    - icelake_el9
+  * - sara
+    - | xeon32el9
+      | h200el9
+    - | Intel Xeon Gold 6430 @ 2.10GHz
+      | 32 cores / 64 threads (1 socket)
+      | `Sapphire Rapids`_, AVX512_
+    - 512 GB
+    - sapphirerapids_el9
+  * - fjorm
+    - epyc96el9
+    - | AMD EPYC_ 9124
+      | 16 cores / 32 threads (1 socket)
+      | Genoa_, Zen4_
+    - 384 GB
+    - epyc9004_el9
 
-* ``vid.fysik.dtu.dk`` and ``thul.fysik.dtu.dk``:
+* On ``surt``, ``hrid`` and ``sara``: Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
+* On ``fjorm``: Please build all applications for ``epyc96el9`` with the latest ``foss`` toolchain (see `Software environment modules`_ below)!
+  Note that the ``epyc96el9`` compute nodes have 96 CPU cores, whereas ``fjorm`` has only 16.
 
-  * Login node for :ref:`compute_node_partitions` ``xeon40el9`` as well as ``sm3090el9`` (RockyLinux_ 9 OS).
-  * Intel Xeon Scalable Gold Skylake_ CPUs with AVX512_ vector instructions, 384 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **skylake_el9**.
-
-* ``svol.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon40el8`` as well as ``sm3090el8`` (RockyLinux_ 8 OS).
-  * Intel Xeon Scalable Gold Skylake_ CPUs with AVX512_ vector instructions, 768 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **skylake_el8**.
-
-* ``hrid.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon56el9`` and ``a100el9`` (RockyLinux_ 9 OS).
-  * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
-  * 24 CPU cores (Intel Xeon Gold 6348 CPU @ 2.60GHz Ice_Lake_ with AVX512_ vector instructions), 128 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **icelake_el9**.
-
-* ``surt.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon56`` and ``a100`` (RockyLinux_ 8 OS).
-  * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
-  * 56 CPU cores (Intel Xeon Gold 6348 CPU @ 2.60GHz Ice_Lake_ with AVX512_ vector instructions), 512 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **icelake**.
-
-* ``sara.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``xeon32el9`` and ``h200el9`` (RockyLinux_ 9 OS).
-  * Please build all applications with the latest Intel MKL_ math library (see `Software environment modules`_ below)!
-  * 32 CPU cores (Intel(R) Xeon(R) Gold 6430 CPU @ 2.10GHz Sapphire_Rapids_ with AVX512_ vector instructions), 512 GB of RAM memory.
-  * Refer to this as CPU_ARCH= **sapphirerapids**.
-
-* ``fjorm.fysik.dtu.dk``:
-
-  * Login node for :ref:`compute_node_partitions` ``epyc96`` (RockyLinux_ 9 OS).
-  * Please build all applications for ``epyc96_el9`` with the latest ``foss`` toolchain (see `Software environment modules`_ below)!
-  * 16 CPU cores (AMD EPYC_ 9124 Genoa_ Zen4_), 384 GB of RAM memory.
-    Note that the **epyc96** partition compute nodes have 96 CPU cores.
-  * Refer to this as CPU_ARCH= **epyc9004_el9**.
-
-.. _Hyperthreading: https://en.wikipedia.org/wiki/Hyper-threading
 .. _AVX512: https://en.wikipedia.org/wiki/AVX-512
 .. _MKL: https://en.wikipedia.org/wiki/Math_Kernel_Library
 .. _AVX: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions
 .. _AVX2: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#Advanced_Vector_Extensions_2
-.. _SSH: https://en.wikipedia.org/wiki/Secure_Shell
-.. _Sapphire_Rapids: https://en.wikipedia.org/wiki/Sapphire_Rapids
-.. _Ice_Lake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
-.. _Cascade_Lake: https://en.wikipedia.org/wiki/Cascade_Lake_(microarchitecture)
-.. _Skylake: https://en.wikipedia.org/wiki/Skylake_(microarchitecture)
-.. _Broadwell: https://en.wikipedia.org/wiki/Broadwell_%28microarchitecture%29
-.. _Zen4: https://en.wikipedia.org/wiki/Zen_4
+.. _Sapphire Rapids: https://en.wikipedia.org/wiki/Sapphire_Rapids
 .. _EPYC: https://en.wikipedia.org/wiki/Epyc
 .. _Genoa: https://en.wikichip.org/wiki/amd/cores/genoa
-.. _NVLink: https://en.wikipedia.org/wiki/NVLink
-.. _A100: https://www.nvidia.com/en-us/data-center/a100/
-.. _H200: https://www.nvidia.com/en-us/data-center/h200/
 
 Notes on the usage of login nodes
--------------------------------------
+---------------------------------
 
 * The login nodes are shared by many users, and no single user should monopolize any login nodes and disturb the other users.
 
@@ -136,8 +142,7 @@ are stored in the directory ``$HOME/.ssh/`` on Linux_ systems.
 
 You are encouraged to configure SSH_ keys on your own PC so that you can login to Niflheim without entering a password:
 
-* Linux_ users: See for example 
-  `Creating an SSH Key Pair and Configuring Public Key Authentication on a Server <https://www.linode.com/docs/guides/use-public-key-authentication-with-ssh/>`_.
+* Linux_ users: See for example `How to Use ssh-keygen to Generate a New SSH Key? <https://www.ssh.com/academy/ssh/keygen>`_.
 
 * macOS_ users: See for example `Manually generating your SSH key in macOS
   <https://docs.joyent.com/public-cloud/getting-started/ssh-keys/generating-an-ssh-key-manually/manually-generating-your-ssh-key-in-mac-os-x>`_.
@@ -153,26 +158,28 @@ You are encouraged to configure SSH_ keys on your own PC so that you can login t
 
 The SSH **public key** from your PC can be appended to the file ``$HOME/.ssh/authorized_keys`` to enable password-less logins.
 
-**WARNING:** DO NOT copy SSH keys from Niflheim to any external computer (for example, your PC) for reasons of security!
-The Niflheim SSH keys must only be used on the Niflheim system.
+.. warning::
+   DO NOT copy SSH keys from Niflheim to any external computer (for example, your PC) for reasons of security!
+   The Niflheim SSH keys must only be used on the Niflheim system.
+
+   You have to generate your own SSH keys on your own PC using your preferred SSH software.
+   For example, on Windows the PuTTY_ tool has a PuTTYgen tool.
 
 **Optional**: You may create SSH keys using this command on any Niflheim login node::
 
   authorized_keys
 
 The SSH_ key files will be created in the directory ``$HOME/.ssh/``.
-This can be necessary if you use commercial MPI libraries which use SSH in stead of the recommended Slurm_ method for starting tasks.
+This can be necessary if you use commercial MPI libraries which use SSH instead of the recommended Slurm_ method for starting tasks.
 
-.. _macOS: https://en.wikipedia.org/wiki/MacOS
 .. _PuTTY: https://www.chiark.greenend.org.uk/~sgtatham/putty/
-.. _MobaXterm: https://mobaxterm.mobatek.net/
 
 Home directory, disk quota and other file servers
 =================================================
 
 Every user has a personal home directory on one of the Niflheim file servers,
 located in a file system allocated to the research group (for example, ``/home/energy/``).
-Read more about the concept of Disk_quota_.
+Read more about the concept of a `Home directory`_.
 
 The home directory file servers have a **daily backup** of all changed files.
 To request a manual restore of lost files, please send mail to the address in the :ref:`Niflheim_support` page.
@@ -182,7 +189,7 @@ This may happen when jobs write temporary files to their ``$HOME`` directories o
 
 
 Access to directories of other users
----------------------------------------
+------------------------------------
 
 According to DTU's IT security policies, user home directories are personal and private,
 and you are **not permitted** to access in any way the directories of other users,
@@ -191,17 +198,17 @@ even if file permissions would make this technically possible.
 In the page :ref:`file-security-on-niflheim` we give detailed instructions for protecting your files.
 Please contact the :ref:`Niflheim_support` if you would like further advice.
 
-.. _Home_directory: https://en.wikipedia.org/wiki/Home_directory
+.. _Home directory: https://en.wikipedia.org/wiki/Home_directory
 
 Disk quotas
 -----------
 
-A Disk_quota_ limits the amount of storage space which you can use.
-If you should exceed one of your Disk_quota_ values, the system will send E-mail warnings to you.
+A `Disk quota`_ limits the amount of storage space which you can use.
+If you should exceed one of your `Disk quota`_ values, the system will send E-mail warnings to you.
 Please clean up files that are no longer needed,
-but if your projects require a higher Disk_quota_ you should contact the :ref:`Niflheim_support`.
+but if your projects require a higher `Disk quota`_ you should contact the :ref:`Niflheim_support`.
 
-You can view your current Disk_quota_ with this command::
+You can view your current `Disk quota`_ with this command::
 
   quota -s
 
@@ -209,12 +216,12 @@ To view file systems mounted on the node (omitting temporary file systems)::
 
   df -Phx tmpfs
 
-.. _Disk_quota: https://en.wikipedia.org/wiki/Disk_quota
+.. _Disk quota: https://en.wikipedia.org/wiki/Disk_quota
 
 Scratch file servers
 --------------------
 
-Apart from home folders it is also possible to get a folder on a scratch server, e.g. ``/home/scratch12/<USER>``. The scratch folders are similar to the home folder ***except*** there is no backup. See more info and examples for how to utilize scratch folder at :doc:`Niflheim_scratch_servers`.
+Apart from home folders it is also possible to get a folder on a scratch server, e.g. ``/home/scratch12/<USER>``. The scratch folders are similar to the home folder **except** there is no backup. See more info and examples for how to utilize scratch folder at :doc:`Niflheim_scratch_servers`.
 
 **Do not** use ``/scratch/<USER>`` on the login nodes as long term storage. Data in those folders can be removed without warning.
 
@@ -252,7 +259,7 @@ File transfer to and from Niflheim
 If you need to transfer files to and from Niflheim, please use SSH's transfer method `scp <https://en.wikipedia.org/wiki/Secure_copy>`_ (*Secure Copy*).
 
 You can also synchronize directories between Niflheim and your local (CAMD)
-machine in a simple way by using `rsync <https://samba.anu.edu.au/rsync/>`_ over an SSH connection.
+machine in a simple way by using `rsync <https://rsync.samba.org/>`_ over an SSH connection.
 On your local machine you may find these commands useful::
 
   From Niflheim to your local machine:
@@ -261,10 +268,10 @@ On your local machine you may find these commands useful::
   From your local machine to Niflheim:
   rsync -av -e ssh local_directory/ sylg.fysik.dtu.dk:niflheim_directory/
 
-(Note that **trailing ``/`` is important** with ``rsync`` - read the ``rsync`` man-page first).
+(Note that the **trailing slash** ``/`` is important with ``rsync`` - read the ``rsync`` man-page first).
 
-Another useful option to `rsync` is `--exclude-from=FILE` that allows one to exclude files/directories specified in the file `FILE`.
-Note that paths in `FILE` must be relative to the root directory of the source, e.g. `niflheim_directory/` in the first example above.
+Another useful option to ``rsync`` is ``--exclude-from=FILE`` that allows one to exclude files/directories specified in the file ``FILE``.
+Note that paths in ``FILE`` must be relative to the root directory of the source, e.g. ``niflheim_directory/`` in the first example above.
 
 If the disk on your local machine is formatted as a Windows FAT_/FAT32 filesystem (for example, on an external USB disk) 
 we suggest using these flags with *rsync*::
@@ -275,17 +282,18 @@ If the disk on your local machine is formatted as a Windows ExFAT_ filesystem (f
 
   rsync -rltv -e ssh sylg.fysik.dtu.dk:niflheim_directory/ USB-disk/
 
-**NOTICE** about ExFAT_ file systems: 
+.. note::
+   About ExFAT_ file systems:
 
-* ExFAT_ file systems do not support the concept of a symbolic_link_ (soft link) file.
-* File names **must not** contain ":" or other special characters, see `www.ntfs.com <https://www.ntfs.com/exfat-filename-dentry.htm>`_.
-  Such file names may be renamed using the Linux_ rename_ command.
+   * ExFAT_ file systems do not support the concept of a `symbolic link`_ (soft link) file.
+   * File names **must not** contain ":" or other special characters, see `www.ntfs.com <https://www.ntfs.com/exfat-filename-dentry.htm>`_.
+     Such file names may be renamed using the Linux_ rename_ command.
 
 Windows users may use `WinSCP <https://winscp.net/eng/docs/introduction>`_ or `FileZilla <https://filezilla-project.org/>`_, to do ``scp`` or ``sftp`` operations.
 
 .. _FAT: https://en.wikipedia.org/wiki/File_Allocation_Table
 .. _ExFAT: https://en.wikipedia.org/wiki/ExFAT
-.. _symbolic_link: https://superuser.com/questions/1256530/linux-links-shortcuts-in-exfat-filesystem
+.. _symbolic link: https://superuser.com/questions/1256530/linux-links-shortcuts-in-exfat-filesystem
 .. _rename: https://man7.org/linux/man-pages/man1/rename.1.html
 
 Slurm batch queueing system
@@ -293,20 +301,19 @@ Slurm batch queueing system
 
 Here is a brief introduction to the usage of Slurm_:
 
-* Slurm_tutorials_ from the creators of the software.
-* Slurm_Quick_Start_ User Guide.
-* Slurm_docs_.
-* Command_Summary_ (2-page sheet).
-* Slurm_FAQ_.
+* `Slurm tutorials`_ from the creators of the software.
+* `Slurm Quick Start`_ User Guide.
+* `Slurm documentation`_.
+* `Command Summary`_ (2-page sheet).
+* `Slurm FAQ`_.
 * `Slurm Quick Start Tutorial <https://www.ceci-hpc.be/slurm_tutorial.html>`_ from CÉCI in Belgium.
 * `Transitioning to SLURM from Moab/Torque <https://sites.google.com/a/case.edu/hpc-upgraded-cluster/slurm-cluster-commands>`_.
 
-.. _Slurm: https://www.schedmd.com/
-.. _Slurm_tutorials: https://slurm.schedmd.com/tutorials.html
-.. _Slurm_Quick_Start: https://slurm.schedmd.com/quickstart.html
-.. _Slurm_docs: https://slurm.schedmd.com/
-.. _Slurm_FAQ: https://slurm.schedmd.com/faq.html
-.. _Command_Summary: https://slurm.schedmd.com/pdfs/summary.pdf
+.. _Slurm tutorials: https://slurm.schedmd.com/tutorials.html
+.. _Slurm Quick Start: https://slurm.schedmd.com/quickstart.html
+.. _Slurm documentation: https://slurm.schedmd.com/
+.. _Slurm FAQ: https://slurm.schedmd.com/faq.html
+.. _Command Summary: https://slurm.schedmd.com/pdfs/summary.pdf
 
 .. _compute_node_partitions:
 
@@ -317,112 +324,71 @@ Slurm_ node **partitions** are the compute resources in Slurm_ which group nodes
 
 To display the status of all available Slurm_ partitions use the ``showpartitions`` command (append ``-h`` for help).
 
-Niflheim contains a number of node partitions with different types of CPU architecture hardware and the corresponding recommended Login_nodes_:
+Niflheim contains a number of node partitions with different types of CPU architecture hardware and the corresponding recommended :ref:`login nodes <Login_nodes>`:
 
 .. list-table::
-  :widths: 2 1 1 3 2 2 2 
+  :header-rows: 1
+  :widths: 2 1 3 2 2 2
 
-  * - **Partition**
+  * - Partition
     - | Login
       | nodes
-    - OS
-    - | **CPU+GPU** 
+    - | CPU+GPU
       | architectures
-    - | **CPU**
+    - | CPU
       | cores
-    - **RAM**
-    - | **/tmp**
+    - RAM
+    - | /tmp
       | disk
   * - | xeon24el9
       | xeon24el9_test
       | xeon24el9_week
-    - slid
-    - EL9
+    - | slid
+      | slid2
+      | sylg
     - Broadwell_
     - 24
     - 254 GB
     - 140 GB
   * - xeon24el9_512
     - slid
-    - EL9
     - Broadwell_
     - 24
     - 512 GB
     - 140 GB
-  * - xeon24el8
-    - | sylg, 
-      | slid2
-    - EL8
-    - Broadwell_
-    - 24
-    - 254 GB
-    - 140 GB
   * - xeon40el9
     - | vid
+      | svol
       | thul
-    - EL9
-    - | Skylake_, 
-      | Cascade_Lake_
+    - | Skylake_
+      | `Cascade Lake`_
     - 40
     - 380 GB
     - 140 GB
   * - xeon40el9_768
-    - | vid, 
+    - | vid
+      | svol
       | thul
-    - EL9
     - Skylake_
     - 40
     - 760 GB
     - 140 GB
-  * - xeon40el8
-    - svol
-    - EL8
-    - | Skylake_, 
-      | Cascade_Lake_
-    - 40
-    - 380 GB
-    - 140 GB
   * - xeon56el9
-    - hrid
-    - EL9
-    - Ice_Lake_
+    - | surt
+      | hrid
+    - `Ice Lake`_
     - 56
     - 512 GB
     - 293 GB
-  * - xeon56
-    - surt
-    - EL8
-    - Ice_Lake_
-    - 56
-    - 512 GB
-    - 293 GB
-  * - | xeon32_4096
-      | xeon32_week
-    - (none)
-    - EL8
-    - Sapphire_Rapids_
-    - 32 
-    - 4096 GB
-    - 14 TB
   * - | xeon32el9
       | xeon32el9_week
     - sara
-    - EL9
-    - Sapphire_Rapids_
+    - `Sapphire Rapids`_
     - 32 
     - 4096 GB
     - 14 TB
   * - epyc96el9
     - fjorm
-    - EL9
-    - | EPYC_ Zen4_ 
-      | 9474F_
-    - 96
-    - 768 GB
-    - 1.7 TB
-  * - epyc96
-    - (none)
-    - EL8
     - | EPYC_ Zen4_ 
       | 9474F_
     - 96
@@ -432,42 +398,21 @@ Niflheim contains a number of node partitions with different types of CPU archit
       | sm3090el9_devel
       | sm3090el9_768
     - | vid
+      | svol
       | thul
-    - EL9
-    - | Cascade_Lake_ +
+    - | `Cascade Lake`_ +
       | RTX3090_ GPUs 
       | (24 GB)
     - | 80 
       | (40+ HT_)
-    - 768 GB
-    - 800 GB
-  * - | sm3090el8
-    - (none)
-    - EL8
-    - | Cascade_Lake_ +
-      | RTX3090_ GPUs 
-      | (24 GB)
-    - | 80
-      | (40+ HT_)
-    - 192 GB
+    - | 191 GB
+      | 768 GB (_768)
     - 800 GB
   * - | a100el9
       | a100el9_week
-    - hrid
-    - EL9
-    - | Ice_Lake_ +
-      | 4* A100_ GPUs 
-      | (80 GB)
-      | with NVLink_
-    - | 128 
-      | (64+ HT_) 
-    - 512 GB
-    - 1.7 TB
-  * - | a100
-      | a100_week
-    - surt
-    - EL8
-    - | Ice_Lake_ +
+    - | surt
+      | hrid
+    - | `Ice Lake`_ +
       | 4* A100_ GPUs 
       | (80 GB)
       | with NVLink_
@@ -477,8 +422,7 @@ Niflheim contains a number of node partitions with different types of CPU archit
     - 1.7 TB
   * - h200el9
     - sara
-    - EL9
-    - | Sapphire_Rapids_ +
+    - | `Sapphire Rapids`_ +
       | 4* H200_ GPUs 
       | (141 GB)
       | with NVLink_
@@ -489,35 +433,31 @@ Niflheim contains a number of node partitions with different types of CPU archit
 
 **Please notice** the following points:
 
-* All Login_nodes_ and compute nodes are running the RockyLinux_ 8 OS.
+* All :ref:`login nodes <Login_nodes>` and compute nodes are running the RockyLinux_ 9 (**EL9**) OS.
 
 * The default **maximum time limit** for jobs is **50 hours** in all partitions.
   Some partitions will accept jobs up to **1 week** (168 hours), please use the ``showpartitions`` command to view all available partitions.
   The ``xeon24el9_test`` partition has a 10 minute time limit and must be used only for development tests.
 
-* Please use **all CPU cores** in the most modern CPU compute nodes (``xeon40el?``, ``xeon56``, and ``epyc96`` partitions),
+* Please use **all CPU cores** in the most modern CPU compute nodes (``xeon40el9``, ``xeon56el9``, and ``epyc96el9`` partitions),
   and do not submit jobs to these partitions which only use partial nodes.
 
-* For partial-node jobs (1 to 24 CPU cores) please submit to the ``xeon24el9`` partiton.
+* For partial-node jobs (1 to 24 CPU cores on a single node), including single-core jobs, please submit to the ``xeon24el9`` partition.
 
-* Partial node usage, including single-core jobs, are permitted in the ``xeon24`` partition by submitting to 1 and up to 23 cores of a 24-core node.
+* Partial node jobs are also permitted in the partition ``xeon32el9`` (**BIG memory**) as well as the GPU partitions ``sm3090el9``, ``a100el9``, and ``h200el9``.
 
-* Partial node jobs are also permitted in the partitions ``xeon32_4096`` (**BIG memory**) as well as the GPU partitions ``sm3090``, ``a100``, and ``h200``.
-
-* Please do not use the GPU partitions ``a100``, ``h200``, or ``sm3090`` unless your group has been authorized to use GPUs.
+* Please do not use the GPU partitions ``a100el9``, ``h200el9``, or ``sm3090el9`` unless your group has been authorized to use GPUs.
 
 * The RAM memory is slightly less than the physical RAM due to operating system overheads.
 
-* The ``xeon40*`` partitions consist of both Skylake_ and Cascade_Lake_ CPU types.
-  While these CPUs are (almost) binary compatible, the new Cascade_Lake_ CPUs will have a higher performance.
+* The ``xeon40el9`` partition consists of both Skylake_ and `Cascade Lake`_ CPU types.
+  While these CPUs are (almost) binary compatible, the new `Cascade Lake`_ CPUs will have a higher performance.
 
 * Some partitions are overlapping so that nodes with more memory are also members of the partition with the lower amount of memory.
 
 * The **local node scratch disk space** is **shared** between all Slurm_ jobs currently running on the node, see :ref:`compute_node_tmp`.
 
 .. _HT: https://en.wikipedia.org/wiki/Hyper-threading
-.. _RTX3090: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
-.. _9474F: https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9474f.html
 
 Compute nodes and jobs
 ----------------------
@@ -566,17 +506,17 @@ Submit your Slurm_ script file by::
 
   sbatch scriptfile
 
-See the above mentioned pages for information about writing Slurm_ script files, which may contain a number batch job parameters.
+See the above mentioned pages for information about writing Slurm_ script files, which may contain a number of batch job parameters.
 See the sbatch_ page and this example:
 
-.. code-block:: sbatch
+.. code-block:: bash
 
   #!/bin/bash
   #SBATCH --mail-type=ALL
   #SBATCH --mail-user=<Your E-mail>  # The default value is the submitting user.
-  #SBATCH --partition=xeon24
+  #SBATCH --partition=xeon24el9
   #SBATCH -N 2      # Minimum of 2 nodes
-  #SBATCH -n 48     # 24 MPI processes per node, 48 tasks in total, appropriate for xeon24 nodes
+  #SBATCH -n 48     # 24 MPI processes per node, 48 tasks in total, appropriate for xeon24el9 nodes
   #SBATCH --time=1-02:00:00
   #SBATCH --output=mpi_job_slurm_output.log
   #SBATCH --error=mpi_job_slurm_errors.log
@@ -596,13 +536,13 @@ You may validate your batch script, and return an estimate of when a job would b
 
 You can select a specific node partition (see `Compute node partitions`_) with lines in the script (or on the command line):
 
-* Select the 24-core nodes in the *xeon24 partition*::
+* Select the 24-core nodes in the *xeon24el9 partition*::
 
-  #SBATCH --partition=xeon24
+  #SBATCH --partition=xeon24el9
 
-* Select the 24-core nodes in the *xeon24 partition* which also have **512 GB RAM** memory::
+* Select the 24-core nodes in the *xeon24el9 partition* which also have **512 GB RAM** memory::
 
-  #SBATCH --partition=xeon24_512
+  #SBATCH --partition=xeon24el9_512
 
 .. _sbatch: https://slurm.schedmd.com/sbatch.html
 .. _squeue: https://slurm.schedmd.com/squeue.html
@@ -626,7 +566,7 @@ To hold or release a jobid *xxx* use the scontrol_ command::
   scontrol release xxx 	Release a held job
 
 View status of jobs and nodes
-.............................
+-----------------------------
 
 You can view your jobs (running, pending, etc.) with squeue_ like these examples::
 
@@ -651,7 +591,7 @@ You may use this information to determine if your jobs are behaving correctly in
 .. _User_limits:
 
 User limits on batch jobs
-.........................
+-------------------------
 
 Slurm_ has been configured with several limits_ parameters, for example:
 
@@ -669,7 +609,7 @@ The typical reasons for a job not starting are that the following limits could b
 * ``AssocGrpNodeLimit``: Limit on the number of compute nodes.
 * ``MaxJobsAccrue``: Maximum number of pending jobs able to accrue age priority
 
-See Association_specific_limits_ and QOS_specific_limits_ in the limits_ page for further details.
+See `Association specific limits`_ and `QOS specific limits`_ in the limits_ page for further details.
 
 Use the following command to display the limits currently in effect for your userid::
 
@@ -681,23 +621,24 @@ For example, to display the number of CPUs limit or the ``MaxSubmitJobs`` limit:
   showuserlimits -l GrpTRES -s cpu
   showuserlimits -l MaxSubmitJobs
 
-**Notice**: Newly created users will have some lower limits for the first 30 days in order to prevent erroneous and bad usage of the system.
+.. note::
+   Newly created users will have some lower limits for the first 30 days in order to prevent erroneous and bad usage of the system.
 
 .. _limits: https://slurm.schedmd.com/resource_limits.html
-.. _Association_specific_limits: https://slurm.schedmd.com/resource_limits.html#assoc
-.. _QOS_specific_limits: https://slurm.schedmd.com/resource_limits.html#qos
+.. _Association specific limits: https://slurm.schedmd.com/resource_limits.html#assoc
+.. _QOS specific limits: https://slurm.schedmd.com/resource_limits.html#qos
 
 Fairshare usage
-...............
+---------------
 
 We have defined the following Slurm_ FairShare_ default parameters:
 
 .. list-table::
+  :header-rows: 1
   :widths: 4 4
 
-  * - **User type**
-    - **FairShare**
-
+  * - User type
+    - FairShare
   * - VIP/PhD
     - 3%
   * - Student
@@ -714,79 +655,77 @@ To display job FairShare_ priority values use::
 .. _FairShare: https://slurm.schedmd.com/priority_multifactor.html#fairshare
 
 Job arrays
-..........
+----------
 
-Job_arrays_ offer a mechanism for submitting and managing large collections of similar batch jobs quickly and easily.
-Job_arrays_ will have some `additional environment variables <https://slurm.schedmd.com/job_array.html#env_vars>`_
-set which help you manage your Job_arrays_.
+`Job arrays`_ offer a mechanism for submitting and managing large collections of similar batch jobs quickly and easily.
+`Job arrays`_ will have some `additional environment variables <https://slurm.schedmd.com/job_array.html#env_vars>`_
+set which help you manage your `Job arrays`_.
 
 The array index values are specified using the ``--array`` or ``-a`` option of the ``sbatch`` command. 
-The option argument can be specific *array index values*, a *range of index values*, and an optional *step size* as shown in the Job_arrays_ page. 
+The option argument can be specific *array index values*, a *range of index values*, and an optional *step size* as shown in the `Job arrays`_ page. 
 Jobs which are part of a job array will have the environment variable ``SLURM_ARRAY_TASK_ID`` set to its array index value.
 
-See some array usage examples in the Job_arrays_ page.
-A simple example of using sbatch_arrays_ is::
+See some array usage examples in the `Job arrays`_ page.
+A simple example of using `sbatch arrays`_ is::
 
   sbatch --array=0-15 <your-script>
 
-Please note that Job_arrays_ are subject to the same :ref:`User_limits` as ordinary batch jobs.
+Please note that `Job arrays`_ are subject to the same :ref:`User_limits` as ordinary batch jobs.
 
-.. _Job_arrays: https://slurm.schedmd.com/job_array.html
-.. _sbatch_arrays: https://slurm.schedmd.com/sbatch.html#OPT_array
+.. _Job arrays: https://slurm.schedmd.com/job_array.html
+.. _sbatch arrays: https://slurm.schedmd.com/sbatch.html#OPT_array
 
 Viewing completed or failed job information
---------------------------------------------
+-------------------------------------------
 
-After your job has completed (or terminated), you can view job accounting data by inquiring the Slurm_ database.
-For example, to inquire about a specific job Id 1234::
+After your job has completed (or terminated), you can view job accounting data from the Slurm_ database.
+We recommend the ``showjob`` command (located in ``/usr/local/bin``), which prints a nicely formatted summary of a job::
 
-  sacct -j 1234 -o jobid,jobname,user,Timelimit,Elapsed,NNodes,Partition,ExitCode,nodelist
+  showjob <jobid>
 
-If some jobs have failed or been cancelled, you can display a list of such jobs within a given time interval using a command such as::
+The argument may also be a job array task in the form ``<jobid>_<arraytaskid>``.
+The ``showjob`` command works for both running and completed jobs.
 
-  sacct -s FAILED,CANCELLED -X --starttime 2024-01-11T19:00 --endtime 2024-01-12T09:00 -o User,jobid,jobname%40,partition,State,ExitCode
+If you need further information, for example a list of all failed or cancelled jobs within a given time interval,
+please see the sacct_ command documentation.
 
-Here the ``--starttime`` indicates the *Start* and ``--endtime`` indicates the *End* of the desired time interval.
-The ``sacct`` manual page documents the *valid time formats*.
-
-You may inquire about many job parameters, to see a complete list run::
-
-  sacct -e
+.. _sacct: https://slurm.schedmd.com/sacct.html
 
 Correct usage of node types
-============================
+===========================
+
+.. warning::
+   Job scripts that do not use CPU cores or GPUs correctly may be rejected at submit time or be cancelled by the administrators.
 
 Usage of multi-CPU nodes
--------------------------
+------------------------
 
 The most modern compute nodes with many CPU cores should be utilized fully by the batch jobs::
 
-  epyc96 node jobs should utilize 96 CPU cores per node
-  xeon56 node jobs should utilize 56 CPU cores per node
-  xeon40 node jobs should utilize 40 CPU cores per node
+  epyc96el9 node jobs should utilize 96 CPU cores per node
+  xeon56el9 node jobs should utilize 56 CPU cores per node
+  xeon40el9 node jobs should utilize 40 CPU cores per node
 
 If you have jobs that utilize **less than 40 CPU cores per node**, we request that you use the older compute nodes::
 
-  xeon24 nodes permit jobs using 1-24 CPU cores on 1 node
-  xeon24 node jobs should utilize 24 CPU cores per node, but only in case 2 or more nodes are requested
+  xeon24el9 nodes permit jobs using 1-24 CPU cores on 1 node
+  xeon24el9 node jobs should utilize 24 CPU cores per node, but only in case 2 or more nodes are requested
 
 Please see also the list of `Compute node partitions`_.
-
-Job scripts that do not use CPU cores or GPUs correctly may be rejected at submit time or be cancelled by the administrators.
 
 Usage of BIG memory nodes
 -------------------------
 
 We have installed 4 **BIG memory** nodes for special applications used by selected groups.
 These nodes have 4096 GB (4 TB) of RAM memory,
-and it is expected (required) that all jobs submitted to the ``xeon32_4096`` partition will use **at least 768 GB** of RAM memory
+and it is expected (required) that all jobs submitted to the ``xeon32el9`` partition will use **at least 768 GB** of RAM memory
 and/or use the large scratch disk space.
 Jobs using up to 768 GB of RAM memory should use one of the other `Compute node partitions`_.
-Partial-node jobs are permitted in the ``xeon32_4096`` partition.
+Partial-node jobs are permitted in the ``xeon32el9`` partition.
 
 See :ref:`compute_node_tmp` for details about local scratch disk and ``/tmp`` behavior.
 
-Here are some special instructions for submitting jobs to the ``xeon32_4096`` partition:
+Here are some special instructions for submitting jobs to the ``xeon32el9`` partition:
 
 - Memory must **always** be specified in the Slurm_ submit script.
   Memory can be specified in either of two ways: ``--mem=xx`` for the total memory requirement of the job or ``--mem-per-cpu=xx`` for memory per CPU allocated in the job.
@@ -798,28 +737,21 @@ Here are some special instructions for submitting jobs to the ``xeon32_4096`` pa
   Here, Slurm_ will allocate 4 cores and 3 TB of memory.
   This means that another job can run on the same node utilizing at most the remaining 28 cores and 1 TB of memory.
 
-Job scripts that do not use CPU cores correctly may be rejected at submit time or be cancelled by the administrators.
-
 Usage of GPU compute nodes
 --------------------------
 
 Please do not use the GPU partitions unless your group has been authorized to use GPUs.
-The appropriate Login_nodes_ (RockyLinux_ 8 or 9) for GPU partitions are:
+The appropriate :ref:`login nodes <Login_nodes>` for each GPU partition are listed in the :ref:`compute_node_partitions` table.
 
-* Partition ``sm3090el8``: (none)
-* Partition ``sm3090el9``: **vid** (EL9 Skylake_ CPU)
-* Partition ``a100``: **surt** (EL8 Ice_Lake_ CPU)
-* Partition ``a100el9``: **hrid** (EL9 Ice_Lake_ CPU)
-* Partition ``h200el9``: **sara** (EL9 Sapphire_Rapids_ CPU)
+.. note::
+   The partition ``sm3090el9_devel`` with only 1 node (9 GPUs) is dedicated to software development and brief testing of GPU jobs.
+   Please do not use more than 2 GPUs per job.
+   **Production jobs** are not permitted in this partition!
 
-**Notice:** The partition ``sm3090_devel`` with only 1 node is dedicated to software development and brief testing of GPU jobs.
-Please do not use more than 2 GPUs per job.
-**Production jobs** are not permitted in this partition!
-
-The appropriate Login_nodes_ must be used to build software for GPUs, since they have the same CPU architecture as the GPU-nodes.
+The appropriate :ref:`login nodes <Login_nodes>` must be used to build software for GPUs, since they have the same CPU architecture as the GPU-nodes.
 GPU-specific software modules will only be provided on GPU-compatible nodes.
 
-NVIDIA's CUDA_ software is available as a module on the Login_nodes_ and compute nodes::
+NVIDIA's CUDA_ software is available as a module on the :ref:`login nodes <Login_nodes>` and compute nodes::
 
   $ module avail CUDA/
 
@@ -828,46 +760,49 @@ Jobs that only use CPUs without using GPUs are **not permitted**.
 Partial node jobs are permitted in the GPU partitions.
 
 You must include batch job statements for specifying correct numbers of CPUs and GPUs.
-Since the nodes in the ``sm3090`` partition have 10 GPUs each and 80 "virtual" CPU cores, 
+Since the nodes in the ``sm3090el9`` partitions have 10 GPUs each and 80 "virtual" CPU cores, 
 you **must** submit jobs with 80/10 = **8 CPUs per GPU**::
 
   #SBATCH -n 8
 
-For example, to submit a batch jobs to 1 GPU on 8 CPU cores of a node in the ``sm3090`` partition::
+Please **do not specify memory** for your jobs!  
+In stead, request the correct number of CPUs.
+Please remember that some GPU nodes have only limited RAM memory (192 GB for 10 GPUs in some ``sm3090el9`` nodes),
+so each GPU is only allowed to use 19 GB memory.
 
-  #SBATCH --partition=sm3090
+For example, to submit a batch job to 1 GPU on 8 CPU cores of a node in the ``sm3090el9`` partition::
+
+  #SBATCH --partition=sm3090el9
   #SBATCH -N 1-1
   #SBATCH -n 8
   #SBATCH --gres=gpu:1
 
-Similarly, the nodes in the ``a100`` partition have 4 A100_ GPUs each and 128 "virtual" CPU cores,
+Similarly, the nodes in the ``a100el9`` partition have 4 A100_ GPUs each and 128 "virtual" CPU cores,
 so you should request 32 CPU cores per GPU.
 
 The nodes in the ``h200el9`` partition have 4 H200_ GPUs each and 96 "virtual" CPU cores,
 so you should request 24 CPU cores per GPU.
 
-Job scripts that do not use CPU cores or GPUs correctly may be rejected at submit time or be cancelled by the administrators.
-
 For further Slurm_ information see the GRES_ page.
 
 .. _CUDA: https://en.wikipedia.org/wiki/CUDA
-.. _Tesla: https://www.nvidia.com/object/tesla-servers.html
 .. _GRES: https://slurm.schedmd.com/gres.html
 
 Software environment modules
 ============================
 
-The classical problem of maintaining multiple versions of software packages and compilers is solved using `Software Modules`_.
+Introduction to software modules
+--------------------------------
 
-.. _Software Modules: https://en.wikipedia.org/wiki/Environment_Modules_%28software%29
+The classical problem of maintaining multiple versions of software packages and compilers is solved using `Software Modules`_.
 
 Niflheim uses the Lmod_ implementation of software environment modules (we do not use the *modules* command which might be supplied by the OS).
 For creating modules we support the `EasyBuild modules`_ build and installation framework.
 
 The Lmod_ command ``module`` (and its brief equivalent form ``ml``) is installed on all nodes.
 
-Read the Lmod_User_Guide_ to learn about usage of modules.
-For example, to list available modules::
+Read the `Lmod User Guide`_ to learn about usage of modules.
+For example, to list available modules the following commands are identical::
 
   module avail
   ml av
@@ -877,15 +812,15 @@ You can load any available module like in this example::
   module load GCC
   ml GCC
 
-If you work on different CPU architectures, it may be convenient to turm off Lmod_'s caching feature by::
+If you work on different CPU architectures, it may be convenient to turn off Lmod_'s caching feature by::
 
   export LMOD_IGNORE_CACHE=1
 
-**WARNING:**  With a software module system there is an important advice::
+.. warning::
+   With a software module system there is an important advice:
+   Do **NOT** manually modify the environment variable ``LD_LIBRARY_PATH``.
 
-  Do NOT modify manually the environment variable LD_LIBRARY_PATH
-
-.. _Lmod_User_Guide: https://www.tacc.utexas.edu/research-development/tacc-projects/lmod/user-guide
+.. _Lmod User Guide: https://lmod.readthedocs.io/en/latest/010_user.html
 
 
 Loading complete toolchains
@@ -903,7 +838,7 @@ We currently provide these toolchains_:
     module load foss/2025b
     module list
 
-* The **intel** toolchain provides Intel_compilers_ (Parallel Studio XE), the Intel MKL_ Math Kernel library, and the Intel_MPI_ message-passing library.
+* The **intel** toolchain provides `Intel compilers`_ (oneAPI), the Intel MKL_ Math Kernel library, and the `Intel MPI`_ message-passing library.
 
   Getting information and loading the toolchain::
 
@@ -912,19 +847,19 @@ We currently provide these toolchains_:
     module load intel/2025b
     module list
 
-**WARNING:**
-You **MUST NOT** mix old and new modules! 
-If you get warnings such as::
+.. warning::
+   You **MUST NOT** mix old and new modules!
+   If you get warnings such as::
 
-    The following have been reloaded with a version change:
-      1) GCCcore/12.3.0 => GCCcore/14.3.0
+     The following have been reloaded with a version change:
+       1) GCCcore/12.3.0 => GCCcore/14.3.0
 
-then you are mixing toolchains! 
-Strange problems and code crashes are almost guaranteed!
+   then you are mixing toolchains!
+   Strange problems and code crashes are almost guaranteed!
 
 .. _toolchains: https://easybuild.readthedocs.io/en/latest/eb_list_toolchains.html
-.. _Intel_MPI: https://software.intel.com/en-us/mpi-library
-.. _Intel_compilers: https://software.intel.com/en-us/parallel-studio-xe
+.. _Intel MPI: https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html
+.. _Intel compilers: https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpc-compiler.html
 
 Some notes about modules
 ------------------------
@@ -932,16 +867,16 @@ Some notes about modules
 Matplotlib
 ..........
 
-Matplotlib_ has a term called a Matplotlib_backend_ and you can specify it by::
+Matplotlib_ has a term called a `Matplotlib backend`_ and you can specify it by::
 
   export MPLBACKEND=module://my_backend 
 
-If Matplotlib_ cannot start up, in some cases you have to turn the Matplotlib_backend_ off by::
+If Matplotlib_ cannot start up, in some cases you have to turn the `Matplotlib backend`_ off by::
 
   unset MPLBACKEND
 
 .. _Matplotlib: https://matplotlib.org/
-.. _Matplotlib_backend: https://matplotlib.org/tutorials/introductory/usage.html#backends
+.. _Matplotlib backend: https://matplotlib.org/stable/users/explain/figure/backends.html
 
 Intel VTune Profiler
 ....................
@@ -951,10 +886,10 @@ We have installed a module for the Intel VTune_ Profiler::
   module avail VTune
   module load VTune
 
-Please read the VTune_documentation_.
+Please read the `VTune documentation`_.
 
-.. _VTune: https://software.intel.com/en-us/vtune
-.. _VTune_documentation: https://software.intel.com/en-us/vtune/documentation/featured-documentation
+.. _VTune: https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
+.. _VTune documentation: https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler-documentation.html
 
 Need additional modules?
 ------------------------
@@ -976,25 +911,31 @@ If you use `EasyBuild modules`_ you can define your private module directory in 
 and then build and install `EasyBuild modules`_ into ``$HOME/modules``.
 If you need help with this, please write to the :ref:`Niflheim_support` E-mail. 
 
-.. _Environment_modules: https://modules.sourceforge.net/
-.. _Lmod: https://www.tacc.utexas.edu/research-development/tacc-projects/lmod 
+.. _Lmod: https://lmod.readthedocs.io/en/latest/
 
 Please note that the :ref:`niflheim` is a heterogeneous cluster comprising several generations of CPUs,
 where the newer ones have CPU instructions which don't exist on older CPUs.
 Therefore code compiled on a new CPU may crash if executed on an older CPU.
-However, the Intel_compilers_ should generate multiple versions of machine code which may automatically select the correct code at run-time.
+However, the `Intel compilers`_ should generate multiple versions of machine code which may automatically select the correct code at run-time.
 
 If you compile code for the "native" CPU-architecture, it is proposed that you compile separate versions for each CPU architecture.
 For your convenience we offer a system environment variable which you may use to select the correct CPU architecture::
 
   [ohni@svol ~]$ echo $CPU_ARCH
-  skylake
+  skylake_el9
 
-The Skylake_ architecture corresponds to the *xeon40* compute nodes, and the GCC compiler (version 4.9 and above) will recognize this architecture name::
+The Skylake_ architecture corresponds to the ``xeon40el9`` compute nodes.
+You can check which CPU architecture the GCC compiler detects on the current node::
 
   module load GCC
   gcc -march=native -Q --help=target | grep march | awk '{print $2}'
-  skylake
+  skylake-avx512
+
+or use the cpuid_ command::
+
+  cpuid -1 | grep '(synth)'
+
+.. _cpuid: http://www.etallen.com/cpuid.html
 
 GPAW and ASE software on Niflheim
 =================================
@@ -1007,7 +948,6 @@ List the modules by::
 It is recommended to read the `Platforms and architectures <https://gpaw.readthedocs.io/platforms/platforms.html>`_ page
 for different ways to use GPAW_ and ASE_ on Niflheim.
 
-.. _GPAW: https://gpaw.readthedocs.io/
 .. _ASE: https://ase-lib.org/
 
 
@@ -1036,161 +976,21 @@ software modules with other Python packages installed in your venv.
       
       deactivate () {
 
-**Note:** This works well with Python from the 2025b toolchain.  But
-if you use older versions of our Python modules, then packages in the
-modules will override packages you install in your venv, which is
-*not* what you want.
+.. note::
+   This works well with Python from the 2025b toolchain.  But
+   if you use older versions of our Python modules, then packages in the
+   modules will override packages you install in your venv, which is
+   *not* what you want.
 
-Jupyter_Notebook_ on Niflheim
-=============================
+Jupyter Notebook on Niflheim
+============================
 
-Jupyter_Notebook_ documents are produced by the *Jupyter Notebook App*, which contain both computer code (e.g. Python_) and rich text elements (paragraph, equations, figures, links, etc…). 
-Notebook documents are both human-readable documents containing the analysis description and the results (figures, tables, etc..) as well as executable documents which can be run to perform data analysis.
+`Jupyter Notebook`_ software modules are available on Niflheim.
+See the separate :ref:`Jupyter_on_Niflheim` page for how to start a Jupyter Notebook server on a login node
+and connect to it from DTU Physics, or from elsewhere on a Linux, macOS or Windows PC,
+and how to use a Python virtual environment (venv_) as a Jupyter kernel.
 
-On Niflheim we have installed Jupyter_Notebook_ software modules which you can load and use::
-
-  $ module avail JupyterNotebook
-  -------------------------- /home/modules/modules/all ---------------------------
-   JupyterNotebook/7.0.2-GCCcore-12.3.0    JupyterNotebook/7.4.7-GCCcore-14.3.0 (D)
-
-You have to select the correct *jupyter* version shown above, according to which compiler has been used to compile the other software you are using (such as GPAW_).
-
-**NOTE:** If you use a *Python virtual environment* (venv_), you need
-to register the virtual environment kernel with Jupyter before you can
-use it::
-
-  python -m ipykernel install --user --name=my_venv_name
-
-You can now start the notebook server, connect to it from your
-laptop/desktop PC, and then select the kernel from your venv::
-
-  jupyter notebook --no-browser --ip=$HOSTNAME
-
-It is **very important** that you shut down both your notebooks and
-the server when you stop using it.  It is done by pressing Control-C *twice* in the window where the
-server is running.
-  
-.. _Python: https://en.wikipedia.org/wiki/Python_(programming_language)
-.. _venv: https://docs.python.org/3/library/venv.html
-.. _Jupyter: https://en.wikipedia.org/wiki/Project_Jupyter
-.. _Jupyter_Notebook: https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html
-
-Restrictions on the use of Jupyter Notebook
--------------------------------------------
-
-*  **NOTICE: Jupyter Notebooks cannot be connected to directly from any other network at DTU or outside DTU.**
-
-* The web-server on port 8888 can only be accessed from a PC on the *DTU Physics* cabled network (which includes *demon*).
-
-* The ``jupyter`` command starts a special web-server on the Login_nodes_ serving a network port number 8888 (plus/minus a small number).
-
-Using Jupyter_Notebook_ documents on Niflheim from DTU Physics
---------------------------------------------------------------
-
-1. Use SSH_ to login to one of the Niflheim Login_nodes_, preferably ``svol.fysik.dtu.dk``.
-
-2. Load the relevant module, for example::
-
-     module load JupyterNotebook
-
-   Users of venv_ should **not** load this module!
-
-3. Go to the relevant folder for your notebooks, and start Jupyter_Notebook_ with the command::
-
-      jupyter notebook --no-browser --ip=$HOSTNAME
-
-   Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
-   Paste that URL into a browser on your local machine.
-
-4. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server** so you do not tie up valuable ressources (mainly RAM and port numbers).
-
-   You shut down *Jupyter* by either:
-
-   a. Pressing **Control-C twice** in the terminal running the `jupyter` command, *or*
-   b. Clicking on the **Quit button** on the Jupyter_Notebook_ overview page
-
-      This is **not** the same as the ``Logout`` buttons on each notebook, which will disconnect your browser from the Jupyter_Notebook_ server, but actually leave Jupyter_Notebook_ running on the Login_nodes_.
-
-Using Jupyter_Notebook_ documents from home or elsewhere on a Linux or macOS_ PC
------------------------------------------------------------------------------------
-
-Use these instructions when you are located outside DTU Physics, and your laptop/desktop
-is running Linux_ or macOS_.
-
-1. Connect to the DTU_VPN_ network (information about DTU_VPN_ is on *DTU Inside*).
-   
-2. Use SSH_ to connect to one of the Niflheim Login_nodes_, preferably ``svol.fysik.dtu.dk``.
-
-3. Load the relevant module, for example::
-
-     module load JupyterNotebook/7.0.2-GCCcore-12.3.0
-
-   Users of venv_ should **not** load this module!
-
-4. Go to the relevant folder for your notebooks, and start Jupyter_Notebook_ with the command::
-
-      jupyter notebook --no-browser
-
-   Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
-   It will contain the text ``localhost:NNNN`` where NNNN is a port number, typically 8888 or close.  You need that number in the next step.
-
-5. From your desktop/laptop, log in to niflheim again in a new window, using this command to set up an SSH tunnel::
-      
-      ssh -L NNNN:localhost:NNNN username@xxxx.fysik.dtu.dk -N
-
-   where:
-
-   * ``xxxx`` is ``svol.fysik.dtu.dk`` or whatever machine you are using,
-   * ``username`` is your DTU username,
-   * ``NNNN`` is the port number printed by the notebook command,
-     
-   *Note* There will be no output from this command. To test if it is working; proceed to the next step.
-
-6. Open a browser, and cut-and-paste the address starting with ``https://localhost`` into your browser.
-
-7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server!** See point 4 
-   in the instructions in the previous section (usage from DTU Physics).
-
-Using Jupyter_Notebook_ documents on Niflheim from home or elsewhere on a Windows PC
-----------------------------------------------------------------------------------------
-
-Use these instructions when you are located outside DTU Physics,
-and your laptop/desktop is running Microsoft Windows.
-
-1. Connect to the DTU_VPN_ network (information about DTU_VPN_ is on *DTU Inside*).
-
-2. Log in to one of the Niflheim Login_nodes_, preferably ``slid.fysik.dtu.dk``.
-   Use MobaXterm_ to log in directly to e.g. ``slid.fysik.dtu.dk``, but when you create the login session (the Session tab), select Network Settings, then Jump Host.
-   Fill in the Jump Host name ``slid.fysik.dtu.dk`` and your DTU user name.
-
-3. Load the relevant module, for example::
-
-     module load JupyterNotebook/7.0.2-GCCcore-12.3.0
-
-   Users of venv_ should **not** load this module!
-
-4. Go to the relevant folder for your notebooks, and start Jupyter_Notebook_ with the command::
-
-      jupyter notebook --no-browser --ip=$HOSTNAME
-
-   Note the extra ``--ip`` option needed when connecting with MobaXterm_. 
-   Jupyter_Notebook_ will respond with around ten lines of text, at the bottom is a URL.  
-   It will contain the text ``localhost:NNNN`` or ``127.0.0.1:NNNN`` where NNNN is a port number, typically 8888 or close.  You need that number in the next step.
-
-5. Use MobaXterm_ to set up an SSH tunnel (the Tunneling tab).
-   
-   * On "My computer" enter **port number printed by jupyter**.
-
-   * On "SSH server", enter the jump host hostname, and your DTU username as SSH user.  Leave the port number blank.
-
-   * On the remote server, enter ``slid.fysik.dtu.dk`` (or whatever node you are using) as the Remote server name, and the **port number printed by jupyter** as the port number.
-
-   Click save, and then start the tunnel with the small "play" icon.
-
-6. Open a browser, and cut-and-paste the address starting with ``https://localhost`` or ``http://127.0.0.1`` into your browser.
-
-7. **IMPORTANT:** Once you are done using your notebooks, **remember to shut down the Jupyter server!** See point 4 
-   in the instructions in the previous section (usage from DTU Physics).
+.. _Jupyter Notebook: https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/what_is_jupyter.html
 
 Containers on Niflheim
 ======================
@@ -1201,13 +1001,13 @@ Containers_ are well suited to running one or two applications non-interactively
 Containers_ share the underlying Linux_ kernel of the host system, so only Linux_ Containers_ can exist on a Linux_ host.
 
 However, Docker_ is not well suited for a shared multi-user system, let alone an HPC supercomputer system, primarily due to security issues and performance issues with parallel HPC applications.
-Please see the Apptainer_security_ page.
+Please see the `Apptainer security`_ page.
 
 A Containers_ technology created for HPC is Apptainer_ (previously known as Singularity_).
 Apptainer_ assumes (more or less) that each application will have its own container. 
 Apptainer_ assumes that you will have a build system where you are the root user, but that you will also have a production system where you may not be the root user.
 
-Please consult the Apptainer_documentation_ for further information.
+Please consult the `Apptainer documentation`_ for further information.
 There is a *Singularity video tutorial* on the Apptainer_ homepage.
 For system administrators there are some useful pages
 `Admin Quick Start <https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html>`_
@@ -1217,17 +1017,17 @@ and
 .. _Containers: https://cloud.google.com/containers/
 .. _Docker: https://www.docker.com/
 .. _Apptainer: https://apptainer.org/
-.. _Apptainer_security: https://apptainer.org/docs/user/main/security.html
-.. _Apptainer_documentation: https://apptainer.org/docs/user/latest/
+.. _Apptainer security: https://apptainer.org/docs/user/main/security.html
+.. _Apptainer documentation: https://apptainer.org/docs/user/latest/
 .. _Singularity: https://en.wikipedia.org/wiki/Singularity_(software)
 
 Apptainer on Niflheim
------------------------
+---------------------
 
-We have installed Apptainer_ (current version: 1.3 from EPEL_) as RPM packages.
+We have installed Apptainer_ (current version: 1.5 from EPEL_) as RPM packages.
 
-If you have root priviledge on your personal Linux_ PC, you may want to make an Apptainer_ installation locally on the PC.
-Finished containers can be copied to Niflheim, and executing Apptainer_ containers is as a **normal user** without any root priviledge at all!
+If you have root privilege on your personal Linux_ PC, you may want to make an Apptainer_ installation locally on the PC.
+Finished containers can be copied to Niflheim, and executing Apptainer_ containers is as a **normal user** without any root privilege at all!
 
 Please note that you must build containers within a **local file system** (not a shared file system like NFS where root access is prohibited).
 
@@ -1236,65 +1036,65 @@ For example, make a test run of a simple Docker_ container from DockerHub_::
 
   apptainer run docker://godlovedc/lolcow
 
-You can run many recent versions of CentOS_ Docker_ containers from the `CentOS library <https://hub.docker.com/r/library/centos/>`_, for example a 6.9 container::
+You can run many versions of RockyLinux_ Docker_ containers from the `Rocky Linux library <https://hub.docker.com/_/rockylinux>`_, for example a Rocky Linux 9 container::
 
-  apptainer run docker://centos:centos6.9
+  apptainer run docker://rockylinux:9
 
-Ubuntu_ Linux_ may be run from the `Ubuntu library <https://hub.docker.com/_/ubuntu/>`_::
+Ubuntu_ Linux_ may be run from the `Ubuntu library <https://hub.docker.com/_/ubuntu>`_::
 
-  apptainer run docker://ubuntu:17.10
+  apptainer run docker://ubuntu:24.04
 
-Application codes may also be on DockerHub_, for example an `OpenFOAM container <https://hub.docker.com/r/openfoam/>`_ can be run with::
+Application codes may also be on DockerHub_, for example an `OpenFOAM container <https://hub.docker.com/u/openfoam>`_ can be run with::
 
-  apptainer run docker://openfoam/openfoam4-paraview50 
+  apptainer run docker://openfoam/openfoam11-paraview510
 
 .. _EPEL: https://fedoraproject.org/wiki/EPEL
-.. _DockerHub: https://hub.docker.com/explore/
+.. _DockerHub: https://hub.docker.com/
 .. _Ubuntu: https://en.wikipedia.org/wiki/Ubuntu
 
 Apptainer batch jobs
-----------------------
+--------------------
 
 You can submit normal Slurm_ batch jobs to the queue running Apptainer_ containers just like any other executable.
 
-An example job script running a container image ``lolcow.simg``::
+An example job script running a container image ``lolcow.sif``::
 
   #!/bin/sh
   #SBATCH --mail-type=ALL
-  #SBATCH --partition=xeon24
+  #SBATCH --partition=xeon24el9
   #SBATCH --time=05:00
   #SBATCH --output=lolcow.%J.log
-  apptainer exec lolcow.simg cowsay 'How did you get out of the container?'
+  apptainer exec lolcow.sif cowsay 'How did you get out of the container?'
 
 To run a Apptainer_ container in parallel on 2 nodes and 10 CPU cores with MPI use the following lines::
 
   #SBATCH -N 2-2
   #SBATCH -n 10
   module load OpenMPI
-  mpirun -n $SLURM_NTASKS apptainer exec lolcow.simg cowsay 'How did you get out of the container?'
+  mpirun -n $SLURM_NTASKS apptainer exec lolcow.sif cowsay 'How did you get out of the container?'
 
 Visual Studio Code
-=====================
+==================
 
-The *Visual Studio Code* (VS_code_) editor can be used on your personal desktop and make remote SSH connections to the Niflheim Login_nodes_.
+The *Visual Studio Code* (`VS Code`_) editor can be used on your personal desktop and make remote SSH connections to the Niflheim :ref:`login nodes <Login_nodes>`.
 
 The DTU `course 02002/02003: Computer Programming <https://02002.compute.dtu.dk/index.html>`_
-has some material in the page `Using VSCode <https://02002.compute.dtu.dk/vscode/index.html>`_.
+has some material.
 
-There is a bug with remote SSH connections from VS_code_ which will leave processes behind on the remote server,
-even after you quit VS_code_, see VS_code_bug_8546_.
-The workaround is to add to your VS_code_ file ``settings.json`` the line::
+There is a bug with remote SSH connections from `VS Code`_ which will leave processes behind on the remote server,
+even after you quit `VS Code`_, see `VS Code bug 8546`_.
+The workaround is to add to your `VS Code`_ file ``settings.json`` the line::
 
   "remote.SSH.useLocalServer": true 
 
 Enabling ``useLocalServer`` will be the default in the future, but hasn't happened yet due to some issues on Windows SSH servers.
 
-The Settings_editor_ is the UI that lets you review and modify setting values that are stored in a ``settings.json`` file. 
+The `Settings editor`_ is the UI that lets you review and modify setting values that are stored in a ``settings.json`` file. 
 The location is documented in `Settings file locations <https://code.visualstudio.com/docs/getstarted/settings#_settings-file-locations>`_.
 
-.. _VS_code: https://code.visualstudio.com/
-.. _VS_code_bug_8546: https://github.com/microsoft/vscode-remote-release/issues/8546
-.. _Settings_editor: https://code.visualstudio.com/docs/getstarted/settings#_settingsjson
+.. _VS Code: https://code.visualstudio.com/
+.. _VS Code bug 8546: https://github.com/microsoft/vscode-remote-release/issues/8546
+.. _Settings editor: https://code.visualstudio.com/docs/getstarted/settings#_settingsjson
 
 Pages for system administrators
 ===============================

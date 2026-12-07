@@ -4,8 +4,10 @@
 File security on Niflheim
 =========================
 
+Click on a heading to expand or collapse it, or use the menu bar on the left.
+
 Overview
-===========
+========
 
 According to DTU's `IT security`_ policies *Appendix B*, home directories are personal and private.
 **Access to another user's home directory requires explicit agreement**, even if file permissions allow it.
@@ -77,7 +79,7 @@ For example, the *GNU Privacy Guard* (GPG_ or gpg) tool is a native/baseos secur
 .. _GPG: https://www.redhat.com/en/blog/encryption-decryption-gpg
 
 Technical details
-==================
+=================
 
 We recommend contacting :ref:`Niflheim_support` to set data access up as you desire.
 Below is the do-it-yourself description.
