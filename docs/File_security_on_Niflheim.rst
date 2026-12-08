@@ -12,8 +12,10 @@ Overview
 According to DTU's `IT security`_ policies *Appendix B*, home directories are personal and private.
 **Access to another user's home directory requires explicit agreement**, even if file permissions allow it.
 
-We recommend the **GROUP model** for a balance between security and ease of collaboration.
-Each research section should choose a model appropriate to its data, with the section leader responsible for the decision.
+We recommend the **PRIVATE model** and using the file sharing script
+to open specific folders to collaborators.  Each research section
+should choose a model appropriate to its data, with the section leader
+responsible for the decision.
 
 Please contact the :ref:`Niflheim_support` if you would like further advice.
 
@@ -33,7 +35,7 @@ Choose a security model
    * - 2. GROUP
      - You and members of your home directory's `Unix group`_.
    * - 3. PRIVATE
-     - Only you, apart from administrators with privileged access.
+     - Only you, apart from administrators with privileged access (recommended).
 
 Apart from the home folder, access to a file requires permission on the file itself and traversal permission on every parent folder.
 You can restrict individual folders or grant access to specific folders using *Access Control Lists* (ACL_).
@@ -81,8 +83,9 @@ For example, the *GNU Privacy Guard* (GPG_ or gpg) tool is a native/baseos secur
 Technical details
 =================
 
-We recommend contacting :ref:`Niflheim_support` to set data access up as you desire.
-Below is the do-it-yourself description.
+.. note::
+   We recommend contacting :ref:`Niflheim_support` to set data access up as you desire.
+   Below is the do-it-yourself description.
 
 Permission basics
 -----------------
@@ -234,7 +237,7 @@ Giving other users access in the GROUP or PRIVATE model
    If this is unacceptable, use of a shared storage space outside your home folder is necessary. Contact :ref:`Niflheim_support` in this case.
 
 
-Use ``manageaccess add -N|-R|-F SPECIFICATION ITEM [ITEM2 ...]`` to give individual users or user groups access to an item (folder or file).  Example:
+Use ``manageaccess add [-N|-R|-F] SPECIFICATION ITEM [ITEM2 ...]`` to give individual users or user groups access to an item (folder or file).  Example:
 
 .. code-block:: bash
 
@@ -242,7 +245,14 @@ Use ``manageaccess add -N|-R|-F SPECIFICATION ITEM [ITEM2 ...]`` to give individ
 
 You specify which user/group to give access with a specification string: ``u:username:rx`` or ``g:groupname:rx``.  The ``rx`` part of the string indicates that you intend to give read access to files (and execute access *if and only if* they already are executable), and that you both give the right to list a folder (``r``) and access its content (``x``).
 
-For a folder, you need to speciy whether you want to give access to all subfolders (``-R`` or ``--recursive``), only to the folder and its files but not to subfolders (``-N`` or ``--non-recursive``), or only to the folder itself but not any of its content (``-F`` or ``--folder-only``).  The latter is probably not very useful.
+For a folder, you can speciy whether you want to give access to all
+subfolders (``-R`` or ``--recursive``), only to the folder and its
+files but not to subfolders (``-N`` or ``--non-recursive``), or only
+to the folder itself but not any of its content (``-F`` or
+``--folder-only``).  The latter is the default, and is useful if the
+permissions on files and subfolders already give access, and it is
+only the main folder itself that is locked down, which will often be
+the case.
 
 If you want to give access to more than one user or group, separate specifications by a comma but no space: ``u:user1:rx,u:user2:rx,g:group1:rx``. The ITEM can be a folder or a file, several folders or files can be specified by separating them with a space.
 
@@ -266,12 +276,14 @@ The command will also revoke access to all subfolders and files in a folder, unl
 
 If the parent folder(s) give traversal access to the user and no other shared folders require that traversal access is preserved, the traversal access of the parent folder(s) is also revoked.
 
-You can also remove access to all other users with the command
+You can also remove access to all other users and groups with the command
 
 .. code-block:: bash
 
    manageaccess remove --all sharedfolder1 sharedfolder2
 
+Check afterwards with ``manageaccess show`` that the result is what
+you intended.
 
 Sharing with everyone
 ---------------------
