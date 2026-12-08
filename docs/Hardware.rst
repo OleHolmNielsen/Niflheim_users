@@ -116,7 +116,6 @@ Dell Ice Lake servers
 
   Installed in **December 2021**.
 
-.. _Ice Lake: https://en.wikipedia.org/wiki/Ice_Lake_(microprocessor)
 
 SuperMicro servers
 ------------------
@@ -197,9 +196,6 @@ Huawei Broadwell servers
 .. _Cornelis Networks: https://www.cornelisnetworks.com/
 .. _AVX-512: https://en.wikipedia.org/wiki/AVX-512
 .. _Xeon Gold 6348: https://www.intel.com/content/www/us/en/products/sku/212456/intel-xeon-gold-6348-processor-42m-cache-2-60-ghz/specifications.html
-.. _Xeon Gold 5218R: https://ark.intel.com/content/www/us/en/ark/products/199342/intel-xeon-gold-5218r-processor-27-5m-cache-2-10-ghz.html
-.. _Xeon Gold 6242R: https://ark.intel.com/content/www/us/en/ark/products/199352/intel-xeon-gold-6242r-processor-35-75m-cache-3-10-ghz.html
-.. _Xeon Gold 6148: https://ark.intel.com/content/www/us/en/ark/products/120489/intel-xeon-gold-6148-processor-27-5m-cache-2-40-ghz.html
 .. _Xeon E5-2650 v4: https://ark.intel.com/content/www/us/en/ark/products/91767/intel-xeon-processor-e5-2650-v4-30m-cache-2-20-ghz.html
 .. _C6420: https://www.dell.com/en-us/work/shop/povw/poweredge-c6420
 .. _R640: https://www.dell.com/en-us/work/shop/povw/poweredge-r640

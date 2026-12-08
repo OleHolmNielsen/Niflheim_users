@@ -6,6 +6,8 @@ File security on Niflheim
 
 Click on a heading to expand or collapse it, or use the menu bar on the left.
 
+.. rst-class:: start-open
+
 Overview
 ========
 
@@ -82,8 +84,8 @@ For example, the *GNU Privacy Guard* (GPG_ or gpg) tool is a native/baseos secur
 .. _ACL: https://www.redhat.com/en/blog/linux-access-control-lists
 .. _GPG: https://www.redhat.com/en/blog/encryption-decryption-gpg
 
-Technical details
-=================
+Managing access to folders
+==========================
 
 .. note::
    We recommend contacting :ref:`Niflheim_support` to set data access up as you desire.
@@ -128,6 +130,7 @@ and `POSIX file ACLs on Linux <https://stackharbor.com/en/knowledge-base/linux-p
 .. _getfacl: https://man7.org/linux/man-pages/man1/getfacl.1.html
 
 .. _implement_model:
+
 Implementing a model by setting home-folder permissions
 -------------------------------------------------------
 
