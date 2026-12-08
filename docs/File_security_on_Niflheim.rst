@@ -44,6 +44,8 @@ Faculty belong to the group ``xxxfac``, postdocs and Ph.D. students to ``xxxvip`
 Under the GROUP or PRIVATE models, students and supervisors can easily grant each other access to selected folders using ACL_.
 Run ``id`` to see your user ID and group memberships.
 
+To change the security model, contact the :ref:`Niflheim_support` (or see the technical section :ref:`implement_model` below).
+
 Checking your security model
 ----------------------------
 
@@ -125,6 +127,7 @@ and `POSIX file ACLs on Linux <https://stackharbor.com/en/knowledge-base/linux-p
 .. _setfacl: https://man7.org/linux/man-pages/man1/setfacl.1.html
 .. _getfacl: https://man7.org/linux/man-pages/man1/getfacl.1.html
 
+.. _implement_model:
 Implementing a model by setting home-folder permissions
 -------------------------------------------------------
 
@@ -204,8 +207,8 @@ We provide a script named ``manageaccess`` to help you share folders with other 
 The ``manageaccess`` script acts a a front-end for the ``getfacl`` and ``setfacl`` unix commands.
 
 
-Checking access to a specific folder
-------------------------------------
+Checking access to a specific folder (``manageaccess show``)
+------------------------------------------------------------
 
 Use ``manageaccess show folder`` to check who has access.  It also works on individual files.  Example:
 
@@ -226,8 +229,8 @@ Use ``manageaccess show folder`` to check who has access.  It also works on indi
 Note that this folder named ``tmp`` belongs to the group ``camdfac`` which has access, but the group ``camdvip`` has also been given access.  However, the latter group cannot read the parent folder, but they can traverse it: they need to know the name of the shared folder to access it.
 
 
-Giving other users access in the GROUP or PRIVATE model
--------------------------------------------------------
+Giving other users access to a folder (``manageaccess add``)
+------------------------------------------------------------
 
 
 .. warning::
@@ -263,8 +266,8 @@ The script will open traversal access to all parent folders so the relevant user
    Do not give write access (``w``) to files or folders unless you **really** know what you are doing.  Even if you trust the other person, accidents easily happen.  There are almost always better ways to collaborate (version control for code, cloud based solutions for documents).
 
 
-Revoking access to other users
-------------------------------
+Revoking access to other users (``manageaccess remove``)
+--------------------------------------------------------
 
 To revoke access, use the ``manageaccess remove SPECIFICATION ITEM [ITEM2 ...]`` command.  Example:
 
